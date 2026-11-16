@@ -1,0 +1,10 @@
+backbone,head,act_acc,act_f1,act_auc,act_loss,act_acc_cal,all_acc,all_auc,vid_acc
+vit_base_patch16_dinov3.lvd1689m@256x448,mean,0.6549,0.6543,0.7268,0.6052,0.6572,0.5909,0.6412,0.6731
+vit_base_patch16_dinov3.lvd1689m@256x448,res_bigru,0.6304,0.6297,0.691,0.6391,0.6377,0.575,0.6151,0.6538
+vit_base_patch16_dinov3.lvd1689m@256x448,res_attn,0.6261,0.626,0.6852,0.6661,0.6366,0.5754,0.611,0.6442
+vit_large_patch16_dinov3.lvd1689m@256x448,mean,0.6758,0.6755,0.7554,0.5778,0.6834,0.5987,0.6543,0.7356
+vit_large_patch16_dinov3.lvd1689m@256x448,res_bigru,0.6603,0.6597,0.7384,0.5958,0.6668,0.5926,0.6436,0.7115
+vit_large_patch16_dinov3.lvd1689m@256x448,res_attn,0.6651,0.6646,0.7394,0.6115,0.6693,0.59,0.6429,0.6875
+vit_huge_plus_patch16_dinov3.lvd1689m@256x448,mean,0.684,0.6834,0.7612,0.5731,0.6848,0.6075,0.6608,0.726
+vit_huge_plus_patch16_dinov3.lvd1689m@256x448,res_bigru,0.6566,0.6562,0.7328,0.6,0.6606,0.5857,0.6398,0.6851
+vit_huge_plus_patch16_dinov3.lvd1689m@256x448,res_attn,0.6639,0.6633,0.7304,0.6102,0.6642,0.595,0.6425,0.6827
