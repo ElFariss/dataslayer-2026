@@ -17,3 +17,14 @@ artifacts/results/*_oof.csv
 .env
 *.env
 .DS_Store
+campaign_data/
+campaigns/
+campaign_prep/runtime_stage/oneshot/__pycache__/
+review/
+mp30/
+glance_hand/
+mp_feats/
+signals/
+
+# large feature caches (regenerable, >100MB GitHub limit)
+stage_l40/*.npy

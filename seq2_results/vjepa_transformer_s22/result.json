@@ -1,0 +1,1 @@
+{"name": "vjepa_transformer_s22", "args": {"data": "seqdata", "out": "seq2_runs", "name": "vjepa_transformer_s22", "feats": "vjepa", "emb": "sq384", "arch": "transformer", "hidden": 128, "drop": 0.3, "in_drop": 0.2, "epochs": 40, "lr": 0.001, "wd": 0.001, "seed": 22, "logits": 1}, "f1_hybrid_0": 0.9174695514230742, "f1_window": 0.9178810985848354, "seconds": 86.0557496547699}

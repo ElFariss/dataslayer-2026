@@ -1,0 +1,128 @@
+{
+ "candidates": {
+  "best_s2": {
+   "members": [
+    "s2:bl_vjepa+mp_tf"
+   ],
+   "hybrid0": 0.9460764027013162,
+   "group": 0.944827075137199,
+   "group_per_fold": {
+    "0": 0.957,
+    "1": 0.966,
+    "2": 0.95,
+    "3": 0.9,
+    "4": 0.948
+   }
+  },
+  "top2_s2": {
+   "members": [
+    "s2:bl_vjepa+mp_tf",
+    "s2:bl_vjepa_tf"
+   ],
+   "hybrid0": 0.9431976779681273,
+   "group": 0.9479136723323207,
+   "group_per_fold": {
+    "0": 0.957,
+    "1": 0.966,
+    "2": 0.966,
+    "3": 0.916,
+    "4": 0.932
+   }
+  },
+  "top3_s2": {
+   "members": [
+    "s2:bl_vjepa+mp_tf",
+    "s2:bl_vjepa_tf",
+    "s2:rk1_vjepa+mp_tf"
+   ],
+   "hybrid0": 0.9469911885214689,
+   "group": 0.9450105673158957,
+   "group_per_fold": {
+    "0": 0.957,
+    "1": 0.966,
+    "2": 0.966,
+    "3": 0.899,
+    "4": 0.934
+   }
+  },
+  "best_s2+lora3": {
+   "members": [
+    "s2:bl_vjepa+mp_tf",
+    "vjg",
+    "vjgr",
+    "dino7b"
+   ],
+   "hybrid0": 0.9490802370250537,
+   "group": 0.9512015385171078,
+   "group_per_fold": {
+    "0": 0.957,
+    "1": 0.983,
+    "2": 0.95,
+    "3": 0.9,
+    "4": 0.963
+   }
+  },
+  "top2_s2+lora3": {
+   "members": [
+    "s2:bl_vjepa+mp_tf",
+    "s2:bl_vjepa_tf",
+    "vjg",
+    "vjgr",
+    "dino7b"
+   ],
+   "hybrid0": 0.942995418098511,
+   "group": 0.9513860941768327,
+   "group_per_fold": {
+    "0": 0.957,
+    "1": 0.983,
+    "2": 0.966,
+    "3": 0.916,
+    "4": 0.932
+   }
+  },
+  "top2_s2+all_lora": {
+   "members": [
+    "s2:bl_vjepa+mp_tf",
+    "s2:bl_vjepa_tf",
+    "vjg",
+    "vjgr",
+    "dino7b",
+    "exp1",
+    "exp2b"
+   ],
+   "hybrid0": 0.9433998655717584,
+   "group": 0.951771918826223,
+   "group_per_fold": {
+    "0": 0.957,
+    "1": 0.983,
+    "2": 0.95,
+    "3": 0.916,
+    "4": 0.95
+   }
+  },
+  "broad": {
+   "members": [
+    "s2:vjepa+mp_tf_e60",
+    "s2:vjepa+mp_transformer",
+    "s2:bl_vjepa+mp_tf",
+    "s2:rk1_vjepa+mp_tf",
+    "vjg",
+    "vjgr",
+    "dino7b",
+    "exp1",
+    "exp2b"
+   ],
+   "hybrid0": 0.9411557305203928,
+   "group": 0.9650888477138202,
+   "group_per_fold": {
+    "0": 1.0,
+    "1": 0.983,
+    "2": 0.967,
+    "3": 0.917,
+    "4": 0.95
+   }
+  }
+ },
+ "written": "broad",
+ "out": "/home/parasite/Project/Competition/dataslayer-2026/submissions/sub_C1_broad.csv"
+}

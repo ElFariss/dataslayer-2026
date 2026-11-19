@@ -1,0 +1,1 @@
+{"name": "vjepa_bilstm_s11", "args": {"data": "seqdata", "out": "seq2_runs", "name": "vjepa_bilstm_s11", "feats": "vjepa", "emb": "sq384", "arch": "bilstm", "hidden": 128, "drop": 0.3, "in_drop": 0.2, "epochs": 40, "lr": 0.001, "wd": 0.001, "seed": 11, "logits": 1}, "f1_hybrid_0": 0.9190464842587358, "f1_window": 0.905890153534492, "seconds": 72.05185890197754}

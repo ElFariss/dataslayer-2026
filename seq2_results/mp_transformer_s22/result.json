@@ -1,0 +1,1 @@
+{"name": "mp_transformer_s22", "args": {"data": "seqdata", "out": "seq2_runs", "name": "mp_transformer_s22", "feats": "mp", "emb": "sq384", "arch": "transformer", "hidden": 128, "drop": 0.3, "in_drop": 0.2, "epochs": 40, "lr": 0.001, "wd": 0.001, "seed": 22, "logits": 1}, "f1_hybrid_0": 0.8975262928318712, "f1_window": 0.8972185674555615, "seconds": 82.15397453308105}
