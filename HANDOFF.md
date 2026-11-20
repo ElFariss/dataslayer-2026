@@ -107,31 +107,30 @@ All evaluations below use **5-fold nested out-of-fold threshold calibration** on
 | `c2b_jepa_joint` (joint within+xmodal+future JEPA, no Stage-1 collapse) | 3 | 0.8150 | 0.8039 | 0.8939 | fixed Stage-1 collapse (`c2_jepa_future` 0.7892) |
 | `c4_selfaug` (mod/span/chan drop + speed warp + FGM + EMA) | 3 | 0.8037 | **0.8136** | 0.8972 | Peek err 0.508; +`c0_all_base` → F1@0.5 0.8179 / AUC 0.8995 |
 | `c5b_distill` (fold-strict 4-way inner-CV cross-second teacher `0.892–0.921`) | 3 | 0.8035 | 0.7943 | 0.8926 | `UseSW` err improved; teacher `sec_idx` calibration gap |
-| `c6_combined` (`--self-aug 1` + joint JEPA + i.i.d. causal) | 5 | 0.8079 | 0.8089 | **0.8975** | `c6_combined_gru` (5 seeds): 0.8016 / 0.8045 / 0.8927 (`UseSW` err 0.227) |
-| `c7_gru_base` (`46_compliant_win`, 1L BiGRU, sq384) | 5 | **0.8167** | 0.8071 | 0.8967 | #2 neural family; `c7_both_base` 0.8096, `c7_rect_base` 0.8094; EMA variants lagged (`0.7649–0.8014`) |
-| **`strict5f_new_only`** (`c6` + `c6_gru` + `c7_gru_base` + `gbdt_kinematic`) | — | 0.8191 | 0.8229 | 0.9020 | 100% 5-fold aligned |
-| **`strict5f_diverse`** (11 neural fams + `gbdt_kinematic`) | — | **0.8220** | **0.8284** | **0.9037** | 100% 5-fold aligned |
-| **`full_struct`** (5f neural + `gbdt_kinematic` + calibrated 5f/3f LoRAs) | — | **0.8321** | 0.8306 | **0.9163** | 3f/5f split caveat on 3-fold LoRAs |
-| **`full_stack`** (nested LogisticRegression on `full_struct` members) | — | **0.8346** | **0.8383** | 0.9136 | Held submission: `submissions/sub_compliant_v1.csv` (274/1515 pos) |
+| `c6_combined` (`--self-aug 1` + joint JEPA + i.i.d. causal) | 5 | 0.8079 | 0.8089 | 0.8975 | `c6_combined_gru` (5 seeds): 0.8016 / 0.8045 / 0.8927 (`UseSW` err 0.227) |
+| `c7_gru_base` (`46_compliant_win`, 1L BiGRU, sq384) | 5 | 0.8167 | 0.8071 | 0.8967 | `c7_both_base` 0.8096, `c7_rect_base` 0.8094; EMA variants lagged (`0.7649–0.8014`) |
+| **`c8_tcn_mp30`** (Dilated 1D TCN, 4 mods — pre-`mod_order`-fix) | 5 | **0.8256** | 0.8101 | 0.8993 | **#1 single compliant family** (beats `lora3:s44` 0.8241 & `gbdt_kinematic` 0.8224!) |
+| **`c9_gru_mp30`** (BiGRU + **real 5-mod 30 fps `mp30`**) | 5 | **0.8250** | 0.8089 | **0.8999** | **Front 0!** `+0.0083` F1 over `c7_gru_base` (`0.8167`); `c9_tcn_mp30` hit **AUC 0.9022** (`F1 0.8184`) |
+| `gbdt_kinematic_mp30` (`scripts/47 --use-mp30 1`, L40 CPU) | 1 | 0.8186 | **0.8241** | 0.8967 | Real 30 fps `mp30` added (+0.0034 AUC over `gbdt_kinematic`) |
+| `c8_tf_mp30_causal_jepa` (Transformer + causal + joint JEPA, 4 mods) | 5 | 0.8177 | 0.8082 | 0.8960 | `c8_tcn_mp30_both_selfaug`: 0.8030 / F1@0.5 0.8146 / AUC 0.8981 |
+| **`strict5f_diverse`** (13 neural fams + 2 GBDTs, 100% 5-fold) | — | 0.8216 | 0.8286 | 0.9049 | 100% 5-fold aligned (duplicate `c8_gru_mp30` excluded) |
+| **`strict5f_stack`** (nested LR stack, 100% 5-fold aligned) | — | **0.8303** | **0.8307** | **0.9060** | **Beats 5-LoRA baseline (`0.8276`) strictly on 5-fold features alone** |
+| **`full_struct`** (5f neural + GBDTs + calibrated 5f/3f LoRAs) | — | 0.8319 | 0.8312 | 0.9169 | 3f/5f split caveat on 3-fold LoRAs |
+| **`full_stack`** (nested LogisticRegression on `full_struct` members) | — | **0.8424** | **0.8472** | **0.9183** | Held submission: `submissions/sub_compliant_v1.csv` (274/1515 pos) |
 
-### Non-Dominated Research Pareto Audit (`pareto_research/round-001-*`, 24 completed 5-fold designs)
-- Schema: `ds4-compliant-win-v1` (6 groups: architecture, representations, features, preprocessing, training recipe, inference). Computed via `scripts/51_pareto_audit.py` + `non-dominated-research/scripts/search.py` (strictly single 5-fold cohort, recomputed from saved `oof.csv`).
-- **Front 0**: `gbdt_kinematic` (`F1_nest=0.8224`, `Novelty=0.8250`, `MinDist=0.7917` — only tree family, highest 5-fold score).
-- **Front 1**: `c3b_causal_iid` (`0.8172`, `nov=0.0417`), `c7_gru_base` (`0.8167`, `nov=0.0872`), `c0_s3d_vjepa` (`0.8027`, `nov=0.1006`), `c0_sam3d` (`0.8006`, `nov=0.1267`), `lora5:exp2b` (`0.7676`, `nov=0.6910`), `lora5:exp1` (`0.7384`, `nov=0.6935`).
-- **Round-1 selected batch** (`round-001-selection.json`, 25% exploration quota): `gbdt_kinematic_mp30`, `c8_tf_mp30_causal_jepa`, `c8_gru_mp30`, and exploration `c8_tcn_mp30_both_selfaug` (dilated multi-scale 1D TCN + dual-aspect V-JEPA + isolated 30 fps MediaPipe).
+### Non-Dominated Research Pareto Audit (`pareto_research/round-003-*`, 32 completed 5-fold designs)
+- Schema: `ds4-compliant-win-v1` (`3d412a5d71d9`). Computed via `scripts/51_pareto_audit.py` + `non-dominated-research/scripts/search.py` (strictly single 5-fold cohort, recomputed from saved `oof.csv`).
+- **Front 0 (3 non-dominated designs)**: `c8_tcn_mp30` (`0.8256`, `nov=0.0789`), `c9_gru_mp30` (`0.8250`, `AUC=0.8999`, `nov=0.1217`), `gbdt_kinematic` (`0.8224`, `nov=0.7000`).
+- **Bug catch & fix**: In `c8_*`, `scripts/46_compliant_win.py` line 825 had hardcoded `mod_order = ("sam3d", "wilor", "mp", "vjepa")`, silently dropping `"mp30"` (making `c8_gru_mp30` an exact duplicate of `c7_gru_base`, now excluded from ensemble & Pareto archive, and proving `c8_tcn_mp30`'s `0.8256` came purely from the dilated TCN architecture!). Fixed line 825 with `"mp30"` + `assert set(mod_order) == set(x_tr_raw.keys())` + `"mod_order"` logged in `result.json`, verified in `c9_*`.
 
-### Durable `tmux` Campaigns (Updated 20 Nov 21:30 WIB)
-- **Completed**: `ds4-mp30-clean` (`MP30_CLEAN_DONE`, 18:08 WIB → `stage_l40/pose/mp30_clean_{train,test}.npz`, `nose_vis=0.985`, `hand_vis=0.735`); `ds4-feat-sweep` (`FEAT_SWEEP_DONE`, 19:09 WIB → all 40 `c7_*` runs synced to `compliant_results/`).
-- **Active on L40**:
-  1. **`ds4-jepa-lora`** (GPU 2, `/tmp/ds4-faris/run_jepa_lora.sh`): `vjg_jepa_h2_rect256` (`f=0 ep=3/3`, loss `2.17 → 1.45`) then `vjg_jepa_h2_sq384`. Marker: `VJEPA_JEPA_LORA_DONE`.
-  2. **`ds4-c8-mp30`** (GPU 1, `/tmp/ds4-faris/run_c8_mp30.sh`): 5-seed Pareto-selected Round-1 neural batch with isolated 30 fps `mp30` (`c8_tf_mp30_causal_jepa`, `c8_gru_mp30`, `c8_tcn_mp30_both_selfaug`, `c8_tcn_mp30`). Smoke verified (`max_compliance_diff=0.0`). Marker: `C8_MP30_DONE`.
-- **Active locally**:
-  3. **`ds4-gbdt-mp30`** (local CPU, 8 threads): `scripts/47_compliant_gbdt.py --use-mp30 1 --name gbdt_kinematic_mp30 --out compliant_results/gbdt_kinematic_mp30`. Log: `compliant_results/logs/gbdt_mp30.log` | Marker: `compliant_results/GBDT_MP30_DONE`.
+### Durable `tmux` Campaigns (Updated 21 Nov 01:13 WIB)
+- **Completed**: `ds4-mp30-clean` (`MP30_CLEAN_DONE`), `ds4-feat-sweep` (`FEAT_SWEEP_DONE`), `ds4-gbdt-mp30` (`GBDT_MP30_DONE`, 21:44 WIB), `ds4-c8-mp30` (`C8_MP30_DONE`, 22:10 WIB), `ds4-c9-real-mp30` (`C9_REAL_MP30_DONE`, 01:07 WIB — all 20 runs synced).
+- **Active on L40 (zero local training)**:
+  1. **`ds4-jepa-lora`** (GPU 2, `/tmp/ds4-faris/run_jepa_lora.sh`): `vjg_jepa_h2_rect256` finished fold 0 (`compliance check PASSED max_abs_diff=4.506e-05`) and is now on `f=1 ep=1/3`, followed by `vjg_jepa_h2_sq384`. Marker: `VJEPA_JEPA_LORA_DONE`.
 
 Check command:
 ```bash
-tmux ls; ls -la compliant_results/GBDT_MP30_DONE 2>/dev/null; tail -n 5 compliant_results/logs/gbdt_mp30.log 2>/dev/null
-ssh -J faris@100.98.169.42 -p 1004 pityudhistira28@gpu-labkc.ub.ac.id 'tmux ls; ls -la /tmp/ds4-faris/compliant_runs/*_DONE 2>/dev/null; for l in ds4-jepa-lora ds4-c8-mp30; do echo "=== $l ==="; tail -n 5 /tmp/ds4-faris/compliant_runs/logs/${l}.log; done'
+ssh -J faris@100.98.169.42 -p 1004 pityudhistira28@gpu-labkc.ub.ac.id 'tmux ls; ls -la /tmp/ds4-faris/compliant_runs/*_DONE 2>/dev/null; tail -n 8 /tmp/ds4-faris/compliant_runs/logs/ds4-jepa-lora.log'
 ```
 
 ## 5. SeedVR2 super-resolution — state

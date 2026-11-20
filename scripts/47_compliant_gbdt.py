@@ -85,6 +85,8 @@ def main():
     ap.add_argument("--pose-dir", default=str(P / "stage_l40/pose"))
     ap.add_argument("--mp-dir", default=str(P / "mp_feats"))
     ap.add_argument("--mp30-dir", default="")
+    ap.add_argument("--windows", default=str(P / "campaign_data/windows.csv"))
+    ap.add_argument("--test-ids", default=str(P / "stage_l40/test_ids.csv"))
     ap.add_argument("--use-mp30", type=int, default=0)
     ap.add_argument("--out", default=str(P / "compliant_results/gbdt_kinematic"))
     ap.add_argument("--name", default="gbdt_kinematic")
@@ -98,8 +100,8 @@ def main():
     pose_dir = Path(a.pose_dir)
     mp_dir = Path(a.mp_dir)
 
-    w = pd.read_csv(P / "campaign_data/windows.csv")
-    te_ids = pd.read_csv(P / "stage_l40/test_ids.csv").iloc[:, 0].astype(str).to_numpy()
+    w = pd.read_csv(a.windows)
+    te_ids = pd.read_csv(a.test_ids).iloc[:, 0].astype(str).to_numpy()
     clip_ids = w.clip_id.astype(str).to_numpy()
 
     s3_tr = align_npz(pose_dir / "sam3d_train.npz", clip_ids)

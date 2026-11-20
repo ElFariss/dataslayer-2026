@@ -243,8 +243,9 @@ def main():
         print(f"{'baseline_5_vjg_lora3':28s} F1_nest={f1_n:.4f} F1@0.5={f1_05:.4f} AUC={auc:.4f}")
 
     # Strict 5-fold members (core + diverse neural pool + kinematic GBDT pool)
+    # Note: c8_gru_mp30 was an accidental exact duplicate of c7_gru_base (mp30 dropped by mod_order bug before fix), so exclude it!
     gbdt_pool = [m for m in ("gbdt_kinematic", "gbdt_kinematic_mp30") if m in raw_oof]
-    c8_pool = sorted(k for k in raw_oof if k.startswith("c8_") and "_ema" not in k)
+    c8_pool = sorted(k for k in raw_oof if k.startswith(("c8_", "c9_")) and "_ema" not in k and k != "c8_gru_mp30")
     vjg5_pool = sorted(k for k in raw_oof if k.startswith("vjg_jepa_h2_"))
     s5_core = [m for m in ("c6_combined", "c6_combined_gru", "c7_gru_base") if m in raw_oof] + c8_pool + gbdt_pool + vjg5_pool
     if not s5_core:

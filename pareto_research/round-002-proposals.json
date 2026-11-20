@@ -1,0 +1,301 @@
+[
+  {
+    "schema_version": 1,
+    "id": "c9_tcn_mp30",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "dilated_tcn",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->tcn->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean",
+        "mp30_isolated_30fps"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4",
+        "within_window_mp30_signals_28",
+        "body_centered_mp30_coords"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04",
+        "aspect_16_9_body_scale"
+      ],
+      "training_objective": "bce_beh9_sup",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "proposed",
+    "origin": "mutation",
+    "rationale": "Mutate Front-0 incumbent (c8_tcn_mp30) to genuinely include 30 fps isolated mp30 stream (post mod_order fix).",
+    "eligible": true,
+    "hypothesis_id": "H-C9-TCN-MP30",
+    "parents": [
+      "c8_tcn_mp30"
+    ],
+    "evidence_refs": [
+      "HANDOFF.md",
+      "scripts/mp30_win_feats.py",
+      "scripts/46_compliant_win.py"
+    ],
+    "repetition": null
+  },
+  {
+    "schema_version": 1,
+    "id": "c9_tcn_mp30_causal_jepa",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "dilated_tcn",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->tcn->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean",
+        "mp30_isolated_30fps"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4",
+        "within_window_mp30_signals_28",
+        "body_centered_mp30_coords"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04",
+        "aspect_16_9_body_scale"
+      ],
+      "training_objective": "bce_beh9_jepa_causal",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "proposed",
+    "origin": "crossover",
+    "rationale": "Crossover of Front-0 TCN incumbent + causal/joint-JEPA recipe + real 30 fps mp30 stream.",
+    "eligible": true,
+    "hypothesis_id": "H-C9-TCN-CJ",
+    "parents": [
+      "c8_tcn_mp30",
+      "c8_tf_mp30_causal_jepa"
+    ],
+    "evidence_refs": [
+      "HANDOFF.md",
+      "scripts/mp30_win_feats.py",
+      "scripts/46_compliant_win.py"
+    ],
+    "repetition": null
+  },
+  {
+    "schema_version": 1,
+    "id": "c9_tcn_both",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "dilated_tcn",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->tcn->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean",
+        "vjepa_rect_tmean",
+        "mp30_isolated_30fps"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4",
+        "within_window_mp30_signals_28",
+        "body_centered_mp30_coords"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04",
+        "aspect_16_9_body_scale"
+      ],
+      "training_objective": "bce_beh9_sup",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "proposed",
+    "origin": "crossover",
+    "rationale": "Crossover of Front-0 TCN incumbent + dual-aspect V-JEPA (sq384+rect) + real 30 fps mp30 stream.",
+    "eligible": true,
+    "hypothesis_id": "H-C9-TCN-BOTH",
+    "parents": [
+      "c8_tcn_mp30",
+      "c7_both_base"
+    ],
+    "evidence_refs": [
+      "HANDOFF.md",
+      "scripts/mp30_win_feats.py",
+      "scripts/46_compliant_win.py"
+    ],
+    "repetition": null
+  },
+  {
+    "schema_version": 1,
+    "id": "c9_gru_mp30",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "bigru_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->bigru->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean",
+        "mp30_isolated_30fps"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4",
+        "within_window_mp30_signals_28",
+        "body_centered_mp30_coords"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04",
+        "aspect_16_9_body_scale"
+      ],
+      "training_objective": "bce_beh9_sup",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "proposed",
+    "origin": "mutation",
+    "rationale": "Mutate BiGRU family with real 30 fps isolated mp30 stream (replacing pre-fix duplicate c8_gru_mp30).",
+    "eligible": true,
+    "hypothesis_id": "H-C9-GRU-MP30",
+    "parents": [
+      "c7_gru_base"
+    ],
+    "evidence_refs": [
+      "HANDOFF.md",
+      "scripts/mp30_win_feats.py",
+      "scripts/46_compliant_win.py"
+    ],
+    "repetition": null
+  }
+]

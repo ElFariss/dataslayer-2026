@@ -117,7 +117,7 @@ test_seq_00115,0
 test_seq_00116,0
 test_seq_00117,1
 test_seq_00118,0
-test_seq_00119,1
+test_seq_00119,0
 test_seq_00120,0
 test_seq_00121,0
 test_seq_00122,0
@@ -538,7 +538,7 @@ test_seq_00536,0
 test_seq_00537,0
 test_seq_00538,0
 test_seq_00539,1
-test_seq_00540,1
+test_seq_00540,0
 test_seq_00541,0
 test_seq_00542,1
 test_seq_00543,0
@@ -578,7 +578,7 @@ test_seq_00576,0
 test_seq_00577,0
 test_seq_00578,0
 test_seq_00579,0
-test_seq_00580,0
+test_seq_00580,1
 test_seq_00581,0
 test_seq_00582,0
 test_seq_00583,0
@@ -906,7 +906,7 @@ test_seq_00904,0
 test_seq_00905,1
 test_seq_00906,0
 test_seq_00907,0
-test_seq_00908,1
+test_seq_00908,0
 test_seq_00909,0
 test_seq_00910,0
 test_seq_00911,1
@@ -950,7 +950,7 @@ test_seq_00948,0
 test_seq_00949,1
 test_seq_00950,0
 test_seq_00951,0
-test_seq_00952,1
+test_seq_00952,0
 test_seq_00953,1
 test_seq_00954,0
 test_seq_00955,0
@@ -1047,7 +1047,7 @@ test_seq_01045,0
 test_seq_01046,0
 test_seq_01047,0
 test_seq_01048,0
-test_seq_01049,1
+test_seq_01049,0
 test_seq_01050,0
 test_seq_01051,1
 test_seq_01052,0
@@ -1103,7 +1103,7 @@ test_seq_01101,0
 test_seq_01102,0
 test_seq_01103,0
 test_seq_01104,0
-test_seq_01105,0
+test_seq_01105,1
 test_seq_01106,0
 test_seq_01107,0
 test_seq_01108,0
@@ -1171,7 +1171,7 @@ test_seq_01169,0
 test_seq_01170,0
 test_seq_01171,0
 test_seq_01172,0
-test_seq_01173,1
+test_seq_01173,0
 test_seq_01174,0
 test_seq_01175,0
 test_seq_01176,0
@@ -1297,7 +1297,7 @@ test_seq_01295,0
 test_seq_01296,1
 test_seq_01297,0
 test_seq_01298,0
-test_seq_01299,0
+test_seq_01299,1
 test_seq_01300,1
 test_seq_01301,0
 test_seq_01302,0
@@ -1338,7 +1338,7 @@ test_seq_01336,0
 test_seq_01337,0
 test_seq_01338,1
 test_seq_01339,0
-test_seq_01340,0
+test_seq_01340,1
 test_seq_01341,0
 test_seq_01342,0
 test_seq_01343,0

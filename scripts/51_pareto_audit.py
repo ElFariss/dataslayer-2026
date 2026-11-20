@@ -397,10 +397,15 @@ DESIGN_CATALOG: dict[str, tuple[dict, str, str]] = {
     "c7_tf_selfaug_ema": (nn_design("transformer", ALL4_SQ, "bce_beh9_selfaug_ema", self_aug=True, eval_weights="ema_weights"), "mutation", "Self-aug Transformer evaluated with EMA weights"),
     "c7_gru_selfaug_ema": (nn_design("gru", ALL4_SQ, "bce_beh9_selfaug_ema", self_aug=True, eval_weights="ema_weights"), "mutation", "Self-aug BiGRU evaluated with EMA weights"),
     "c7_pose_ema": (nn_design("transformer", ["sam3d_body_8fps", "wilor360_hands_16fps", "mp_image_10fps"], "bce_beh9_selfaug_ema", self_aug=True, eval_weights="ema_weights"), "mutation", "Pure pose/kinematic Transformer (no V-JEPA) with EMA weights"),
-    "c8_tcn_mp30": (nn_design("tcn", ALL5_MP30_SQ, "bce_beh9_sup", mp30=True), "ai_hypothesis", "Dilated multi-scale 1D TCN on 5 modalities incl. isolated 30 fps mp30"),
-    "c8_gru_mp30": (nn_design("gru", ALL5_MP30_SQ, "bce_beh9_sup", mp30=True), "mutation", "BiGRU + isolated 30 fps mp30 kinematic stream"),
-    "c8_tf_mp30_causal_jepa": (nn_design("transformer", ALL5_MP30_SQ, "bce_beh9_jepa_causal", mp30=True), "crossover", "Transformer combining causal i.i.d. + joint JEPA + 30 fps mp30"),
-    "c8_tcn_mp30_both_selfaug": (nn_design("tcn", ALL5_MP30_BOTH, "bce_beh9_selfaug_ema", self_aug=True, mp30=True), "crossover", "Dilated TCN + sq384+rect V-JEPA + self-aug + 30 fps mp30"),
+    # Note: c8_* ran before the mod_order bugfix, so they used the 4 sq384/both modalities (no mp30);
+    # c8_gru_mp30 was an exact duplicate of c7_gru_base and is omitted from DESIGN_CATALOG so it cannot inflate novelty.
+    "c8_tcn_mp30": (nn_design("tcn", ALL4_SQ, "bce_beh9_sup", mp30=False), "ai_hypothesis", "Dilated multi-scale 1D TCN on 4 modalities (sq384); mp30 omitted due to pre-fix mod_order bug"),
+    "c8_tf_mp30_causal_jepa": (nn_design("transformer", ALL4_SQ, "bce_beh9_jepa_causal", mp30=False), "crossover", "Transformer combining causal i.i.d. + joint JEPA on 4 modalities (pre-fix mod_order)"),
+    "c8_tcn_mp30_both_selfaug": (nn_design("tcn", ALL4_BOTH, "bce_beh9_selfaug_ema", self_aug=True, mp30=False), "crossover", "Dilated TCN + sq384+rect V-JEPA + self-aug (pre-fix mod_order)"),
+    "c9_tcn_mp30": (nn_design("tcn", ALL5_MP30_SQ, "bce_beh9_sup", mp30=True), "mutation", "Dilated multi-scale 1D TCN with real 30 fps isolated mp30 stream (post mod_order fix)"),
+    "c9_tcn_mp30_causal_jepa": (nn_design("tcn", ALL5_MP30_SQ, "bce_beh9_jepa_causal", mp30=True), "crossover", "Dilated TCN + causal i.i.d. + joint JEPA + real 30 fps mp30 stream"),
+    "c9_tcn_both": (nn_design("tcn", ALL5_MP30_BOTH, "bce_beh9_sup", mp30=True), "crossover", "Dilated TCN + sq384+rect V-JEPA + real 30 fps mp30 stream"),
+    "c9_gru_mp30": (nn_design("gru", ALL5_MP30_SQ, "bce_beh9_sup", mp30=True), "mutation", "BiGRU + real 30 fps isolated mp30 stream (post mod_order fix)"),
     "vjg_jepa_h2_rect256": (vjepa_lora_design("raw_pixels_rect256"), "ai_hypothesis", "Level-2 pixel-space V-JEPA 2 ViT-g LoRA + native VJEPA2Predictor JEPA (256x448)"),
     "vjg_jepa_h2_sq384": (vjepa_lora_design("raw_pixels_sq384"), "ai_hypothesis", "Level-2 pixel-space V-JEPA 2 ViT-g LoRA + native VJEPA2Predictor JEPA (384x384)"),
     "lora5:exp1": (dinov3_lora_design("lora5:exp1"), "baseline", "5-fold DINOv3 ViT-L LoRA spatial frames baseline"),
@@ -561,16 +566,14 @@ def main():
     if a.select:
         # Build grounded next-round proposals not yet measured
         prop_specs = [
-            ("gbdt_kinematic_mp30", ["gbdt_kinematic"], "H-MP30-GBDT",
-             "Add 30 fps isolated MediaPipe signals (28 ch) + body coords to top-scoring kinematic GBDT."),
-            ("c8_tcn_mp30", [], "H-TCN-MP30",
-             "Dilated multi-scale 1D TCN (k=3, d=1,2,4) tailored for 30 fps micro-gestures + 5 modalities."),
-            ("c8_gru_mp30", ["c7_gru_base"], "H-GRU-MP30",
-             "Mutate top BiGRU family (c7_gru_base) with 30 fps isolated MediaPipe stream."),
-            ("c8_tf_mp30_causal_jepa", ["c3b_causal_iid", "c2b_jepa_joint"], "H-TF-CJ-MP30",
-             "Crossover of #1 neural (c3b_causal_iid) + joint JEPA (c2b_jepa_joint) + 30 fps mp30."),
-            ("c8_tcn_mp30_both_selfaug", ["c7_both_base", "c4_selfaug"], "H-TCN-BOTH-SA",
-             "Crossover of dual-aspect V-JEPA (sq+rect) + self-aug + dilated TCN + 30 fps mp30."),
+            ("c9_tcn_mp30", ["c8_tcn_mp30"], "H-C9-TCN-MP30",
+             "Mutate Front-0 incumbent (c8_tcn_mp30) to genuinely include 30 fps isolated mp30 stream (post mod_order fix)."),
+            ("c9_tcn_mp30_causal_jepa", ["c8_tcn_mp30", "c8_tf_mp30_causal_jepa"], "H-C9-TCN-CJ",
+             "Crossover of Front-0 TCN incumbent + causal/joint-JEPA recipe + real 30 fps mp30 stream."),
+            ("c9_tcn_both", ["c8_tcn_mp30", "c7_both_base"], "H-C9-TCN-BOTH",
+             "Crossover of Front-0 TCN incumbent + dual-aspect V-JEPA (sq384+rect) + real 30 fps mp30 stream."),
+            ("c9_gru_mp30", ["c7_gru_base"], "H-C9-GRU-MP30",
+             "Mutate BiGRU family with real 30 fps isolated mp30 stream (replacing pre-fix duplicate c8_gru_mp30)."),
         ]
         proposals = []
         for pid, parents, hid, rat in prop_specs:

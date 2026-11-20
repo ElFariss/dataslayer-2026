@@ -1,0 +1,132 @@
+{
+ "name": "c9_tcn_mp30_s55",
+ "score_mode": "comb",
+ "mod_order": [
+  "sam3d",
+  "wilor",
+  "mp",
+  "mp30",
+  "vjepa"
+ ],
+ "mod_specs": {
+  "sam3d": [
+   8,
+   201
+  ],
+  "wilor": [
+   16,
+   179
+  ],
+  "mp": [
+   10,
+   104
+  ],
+  "mp30": [
+   30,
+   67
+  ],
+  "vjepa": [
+   8,
+   1408
+  ]
+ },
+ "args": {
+  "data": "/tmp/ds4-faris/seqdata",
+  "out": "/tmp/ds4-faris/compliant_runs",
+  "name": "c9_tcn_mp30_s55",
+  "feats": "sam3d,wilor,mp,mp30,vjepa",
+  "emb": "sq384",
+  "enc_type": "tcn",
+  "hidden": 128,
+  "drop": 0.35,
+  "in_drop": 0.3,
+  "epochs": 8,
+  "pretrain_epochs": 0,
+  "bs": 128,
+  "lr": 0.0003,
+  "wd": 0.05,
+  "wd_scale": 1.0,
+  "mixup": 0.4,
+  "seed": 55,
+  "folds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "score_mode": "comb",
+  "jepa_within": 0.0,
+  "jepa_xmodal": 0.0,
+  "jepa_future": 0.0,
+  "causal_cf": 0.0,
+  "causal_adv": 0.0,
+  "self_aug": 0,
+  "eval_ema": 0,
+  "distill": 0.0,
+  "distill_hid": 0.0,
+  "verify_compliance": false,
+  "log_val_curve": false
+ },
+ "f1_win_nested": 0.8201193420859352,
+ "f1_comb_nested": 0.8201193420859352,
+ "f1_bin_only_nested": 0.8129074026573826,
+ "f1_win_05": 0.8094304496103597,
+ "auc_win": 0.897979186650905,
+ "auc_comb": 0.897979186650905,
+ "auc_bin_only": 0.88721842454507,
+ "thrs": [
+  0.6524,
+  0.6517,
+  0.6585,
+  0.6523,
+  0.5931
+ ],
+ "per_fold_f1": {
+  "0": 0.8451,
+  "1": 0.8417,
+  "2": 0.7887,
+  "3": 0.8089,
+  "4": 0.8129
+ },
+ "behavior_err": {
+  "Checking_Smartwatch": {
+   "all_err": 0.1048,
+   "sec7p_err": 0.1752
+  },
+  "Looking_Around": {
+   "all_err": 0.1069,
+   "sec7p_err": 0.1756
+  },
+  "Looking_Under_the_Desk": {
+   "all_err": 0.0649,
+   "sec7p_err": 0.0596
+  },
+  "Reading_Hidden_Notes": {
+   "all_err": 0.2065,
+   "sec7p_err": 0.3159
+  },
+  "Repeated_Peeking": {
+   "all_err": 0.3126,
+   "sec7p_err": 0.5077
+  },
+  "Thinking": {
+   "all_err": 0.0755,
+   "sec7p_err": 0.0766
+  },
+  "Using_Smartwatch": {
+   "all_err": 0.1747,
+   "sec7p_err": 0.2361
+  },
+  "Writing_Answers": {
+   "all_err": 0.09,
+   "sec7p_err": 0.1082
+  }
+ },
+ "angle_err": {
+  "front": 0.1262,
+  "side": 0.1581
+ },
+ "max_compliance_diff": 0.0,
+ "seconds": 63.8
+}

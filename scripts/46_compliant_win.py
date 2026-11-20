@@ -822,7 +822,8 @@ def main():
     feats = set(f.strip() for f in a.feats.split(",") if f.strip())
 
     x_tr_raw, x_te_raw = load_features(D, feats, a.emb, w, te_ids)
-    mod_order = [m for m in ("sam3d", "wilor", "mp", "vjepa") if m in x_tr_raw]
+    mod_order = [m for m in ("sam3d", "wilor", "mp", "mp30", "vjepa") if m in x_tr_raw]
+    assert set(mod_order) == set(x_tr_raw.keys()), f"Dropped modalities: {set(x_tr_raw) - set(mod_order)}"
     mod_specs = {m: (x_tr_raw[m].shape[1], x_tr_raw[m].shape[2]) for m in mod_order}
 
     y_bin = w.target_h2.to_numpy().astype(np.float32)
@@ -1229,6 +1230,7 @@ def main():
         auc = roc_auc_np(y_bin_int[valid], oof[valid])
         res = {
             "name": a.name, "partial": True, "folds": a.folds, "score_mode": a.score_mode,
+            "mod_order": mod_order, "mod_specs": mod_specs,
             "f1_win_nested": f1_nested, "f1_win_05": f1_05, "auc_win": auc,
             "max_compliance_diff": max_comp_diff, "seconds": time.time() - t0, "args": vars(a),
         }
@@ -1261,6 +1263,8 @@ def main():
     res = {
         "name": a.name,
         "score_mode": a.score_mode,
+        "mod_order": mod_order,
+        "mod_specs": mod_specs,
         "args": vars(a),
         "f1_win_nested": f1_nested,
         "f1_comb_nested": f1_comb_nested,

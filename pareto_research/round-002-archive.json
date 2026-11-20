@@ -1,0 +1,2018 @@
+[
+  {
+    "schema_version": 1,
+    "id": "c0_all_base",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_sup",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "baseline",
+    "rationale": "Dual-path 1L Transformer + window stats + Mixup 0.4 on all 4 modalities",
+    "score": 0.816448,
+    "f1_at_05": 0.809741,
+    "auc": 0.897679,
+    "n_seeds": 5,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c0_all_base_s11/oof.csv",
+      "compliant_results/c0_all_base_s22/oof.csv",
+      "compliant_results/c0_all_base_s33/oof.csv",
+      "compliant_results/c0_all_base_s44/oof.csv",
+      "compliant_results/c0_all_base_s55/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c0_s3d_vjepa",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_sup",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "mutation",
+    "rationale": "SAM 3D + V-JEPA sq384 dual-path Transformer",
+    "score": 0.80266,
+    "f1_at_05": 0.798375,
+    "auc": 0.890831,
+    "n_seeds": 3,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c0_s3d_vjepa_s11/oof.csv",
+      "compliant_results/c0_s3d_vjepa_s22/oof.csv",
+      "compliant_results/c0_s3d_vjepa_s33/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c0_sam3d",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_sup",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "baseline",
+    "rationale": "SAM 3D Body only dual-path Transformer",
+    "score": 0.800646,
+    "f1_at_05": 0.795704,
+    "auc": 0.872972,
+    "n_seeds": 3,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c0_sam3d_s11/oof.csv",
+      "compliant_results/c0_sam3d_s22/oof.csv",
+      "compliant_results/c0_sam3d_s33/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c0_vjepa_mp",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_sup",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "mutation",
+    "rationale": "MediaPipe + V-JEPA sq384 dual-path Transformer",
+    "score": 0.767093,
+    "f1_at_05": 0.770538,
+    "auc": 0.858736,
+    "n_seeds": 3,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c0_vjepa_mp_s11/oof.csv",
+      "compliant_results/c0_vjepa_mp_s22/oof.csv",
+      "compliant_results/c0_vjepa_mp_s33/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c1_jepa_within",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_jepa_within",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "ai_hypothesis",
+    "rationale": "Add within-window causal AR + half-window future JEPA prediction",
+    "score": 0.812947,
+    "f1_at_05": 0.803982,
+    "auc": 0.89342,
+    "n_seeds": 3,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c1_jepa_within_s11/oof.csv",
+      "compliant_results/c1_jepa_within_s22/oof.csv",
+      "compliant_results/c1_jepa_within_s33/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c2_jepa_future",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_jepa_stage1_ssl",
+      "training_schedule": "adamw_cosine_ssl_2stage",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "ai_hypothesis",
+    "rationale": "2-stage SSL pretraining + cross-second future JEPA (negative evidence: subject collapse)",
+    "score": 0.789183,
+    "f1_at_05": 0.792452,
+    "auc": 0.876642,
+    "n_seeds": 3,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c2_jepa_future_s11/oof.csv",
+      "compliant_results/c2_jepa_future_s22/oof.csv",
+      "compliant_results/c2_jepa_future_s33/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c2b_jepa_joint",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_jepa_joint",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "mutation",
+    "rationale": "Joint single-stage within + cross-modal + privileged future JEPA",
+    "score": 0.815026,
+    "f1_at_05": 0.803877,
+    "auc": 0.893949,
+    "n_seeds": 3,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c2b_jepa_joint_s11/oof.csv",
+      "compliant_results/c2b_jepa_joint_s22/oof.csv",
+      "compliant_results/c2b_jepa_joint_s33/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c3_causal",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_causal_grouped",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "ai_hypothesis",
+    "rationale": "Counterfactual SupCon + GRL with 4-subject grouped batches (negative evidence: broke Mixup)",
+    "score": 0.77185,
+    "f1_at_05": 0.771794,
+    "auc": 0.861083,
+    "n_seeds": 3,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c3_causal_s11/oof.csv",
+      "compliant_results/c3_causal_s22/oof.csv",
+      "compliant_results/c3_causal_s33/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c3b_causal_iid",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_causal_iid",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "mutation",
+    "rationale": "Counterfactual (subject, angle) SupCon + GRL with i.i.d. batching",
+    "score": 0.817205,
+    "f1_at_05": 0.807229,
+    "auc": 0.894258,
+    "n_seeds": 3,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c3b_causal_iid_s11/oof.csv",
+      "compliant_results/c3b_causal_iid_s22/oof.csv",
+      "compliant_results/c3b_causal_iid_s33/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c4_selfaug",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04",
+        "self_aug_mod_span_chan_warp",
+        "fgm_adv_perturb"
+      ],
+      "training_objective": "bce_beh9_selfaug_ema",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "ai_hypothesis",
+    "rationale": "Modality/span/channel dropout + speed warp + FGM adversarial + EMA consistency",
+    "score": 0.803707,
+    "f1_at_05": 0.813598,
+    "auc": 0.897179,
+    "n_seeds": 3,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c4_selfaug_s11/oof.csv",
+      "compliant_results/c4_selfaug_s22/oof.csv",
+      "compliant_results/c4_selfaug_s33/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c5b_distill",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_distill",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "ai_hypothesis",
+    "rationale": "Fold-strict 4-way inner-CV cross-second teacher distillation",
+    "score": 0.803478,
+    "f1_at_05": 0.79431,
+    "auc": 0.89259,
+    "n_seeds": 3,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c5b_distill_s11/oof.csv",
+      "compliant_results/c5b_distill_s22/oof.csv",
+      "compliant_results/c5b_distill_s33/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c6_combined",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04",
+        "self_aug_mod_span_chan_warp",
+        "fgm_adv_perturb"
+      ],
+      "training_objective": "bce_beh9_combined_jepa_causal_selfaug",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "crossover",
+    "rationale": "Combined Transformer: self-aug + joint JEPA + i.i.d. causal invariance",
+    "score": 0.807903,
+    "f1_at_05": 0.808879,
+    "auc": 0.897522,
+    "n_seeds": 5,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c6_combined_s11/oof.csv",
+      "compliant_results/c6_combined_s22/oof.csv",
+      "compliant_results/c6_combined_s33/oof.csv",
+      "compliant_results/c6_combined_s44/oof.csv",
+      "compliant_results/c6_combined_s55/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c6_combined_gru",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "bigru_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->bigru->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04",
+        "self_aug_mod_span_chan_warp",
+        "fgm_adv_perturb"
+      ],
+      "training_objective": "bce_beh9_combined_jepa_causal_selfaug",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "crossover",
+    "rationale": "Combined BiGRU: self-aug + joint JEPA + i.i.d. causal invariance",
+    "score": 0.801572,
+    "f1_at_05": 0.804474,
+    "auc": 0.892667,
+    "n_seeds": 5,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c6_combined_gru_s11/oof.csv",
+      "compliant_results/c6_combined_gru_s22/oof.csv",
+      "compliant_results/c6_combined_gru_s33/oof.csv",
+      "compliant_results/c6_combined_gru_s44/oof.csv",
+      "compliant_results/c6_combined_gru_s55/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c7_both_base",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean",
+        "vjepa_rect_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_sup",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "crossover",
+    "rationale": "Dual-path Transformer fusing both sq384 and rect V-JEPA embeddings",
+    "score": 0.809553,
+    "f1_at_05": 0.803621,
+    "auc": 0.893992,
+    "n_seeds": 5,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c7_both_base_s11/oof.csv",
+      "compliant_results/c7_both_base_s22/oof.csv",
+      "compliant_results/c7_both_base_s33/oof.csv",
+      "compliant_results/c7_both_base_s44/oof.csv",
+      "compliant_results/c7_both_base_s55/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c7_gru_base",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "bigru_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->bigru->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_sup",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "mutation",
+    "rationale": "Dual-path 1L BiGRU baseline on all 4 sq384 modalities",
+    "score": 0.816747,
+    "f1_at_05": 0.807108,
+    "auc": 0.896737,
+    "n_seeds": 5,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c7_gru_base_s11/oof.csv",
+      "compliant_results/c7_gru_base_s22/oof.csv",
+      "compliant_results/c7_gru_base_s33/oof.csv",
+      "compliant_results/c7_gru_base_s44/oof.csv",
+      "compliant_results/c7_gru_base_s55/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c7_gru_selfaug_ema",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "bigru_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->bigru->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04",
+        "self_aug_mod_span_chan_warp",
+        "fgm_adv_perturb"
+      ],
+      "training_objective": "bce_beh9_selfaug_ema",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "ema_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "mutation",
+    "rationale": "Self-aug BiGRU evaluated with EMA weights",
+    "score": 0.797687,
+    "f1_at_05": 0.772357,
+    "auc": 0.877836,
+    "n_seeds": 5,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c7_gru_selfaug_ema_s11/oof.csv",
+      "compliant_results/c7_gru_selfaug_ema_s22/oof.csv",
+      "compliant_results/c7_gru_selfaug_ema_s33/oof.csv",
+      "compliant_results/c7_gru_selfaug_ema_s44/oof.csv",
+      "compliant_results/c7_gru_selfaug_ema_s55/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c7_pose_ema",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04",
+        "self_aug_mod_span_chan_warp",
+        "fgm_adv_perturb"
+      ],
+      "training_objective": "bce_beh9_selfaug_ema",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "ema_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "mutation",
+    "rationale": "Pure pose/kinematic Transformer (no V-JEPA) with EMA weights",
+    "score": 0.764873,
+    "f1_at_05": 0.761738,
+    "auc": 0.843697,
+    "n_seeds": 5,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c7_pose_ema_s11/oof.csv",
+      "compliant_results/c7_pose_ema_s22/oof.csv",
+      "compliant_results/c7_pose_ema_s33/oof.csv",
+      "compliant_results/c7_pose_ema_s44/oof.csv",
+      "compliant_results/c7_pose_ema_s55/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c7_rect_base",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_rect_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_sup",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "mutation",
+    "rationale": "Dual-path Transformer using rectangular V-JEPA embeddings (16:9)",
+    "score": 0.809379,
+    "f1_at_05": 0.805801,
+    "auc": 0.89298,
+    "n_seeds": 5,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c7_rect_base_s11/oof.csv",
+      "compliant_results/c7_rect_base_s22/oof.csv",
+      "compliant_results/c7_rect_base_s33/oof.csv",
+      "compliant_results/c7_rect_base_s44/oof.csv",
+      "compliant_results/c7_rect_base_s55/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c7_tf_causal_ema",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_causal_iid",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "ema_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "mutation",
+    "rationale": "Causal i.i.d. Transformer evaluated with EMA weights",
+    "score": 0.791038,
+    "f1_at_05": 0.783459,
+    "auc": 0.879565,
+    "n_seeds": 5,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c7_tf_causal_ema_s11/oof.csv",
+      "compliant_results/c7_tf_causal_ema_s22/oof.csv",
+      "compliant_results/c7_tf_causal_ema_s33/oof.csv",
+      "compliant_results/c7_tf_causal_ema_s44/oof.csv",
+      "compliant_results/c7_tf_causal_ema_s55/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c7_tf_jepa_ema",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_jepa_joint",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "ema_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "mutation",
+    "rationale": "Joint JEPA Transformer evaluated with EMA Mean-Teacher weights",
+    "score": 0.801425,
+    "f1_at_05": 0.793522,
+    "auc": 0.883715,
+    "n_seeds": 5,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c7_tf_jepa_ema_s11/oof.csv",
+      "compliant_results/c7_tf_jepa_ema_s22/oof.csv",
+      "compliant_results/c7_tf_jepa_ema_s33/oof.csv",
+      "compliant_results/c7_tf_jepa_ema_s44/oof.csv",
+      "compliant_results/c7_tf_jepa_ema_s55/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c7_tf_selfaug_ema",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04",
+        "self_aug_mod_span_chan_warp",
+        "fgm_adv_perturb"
+      ],
+      "training_objective": "bce_beh9_selfaug_ema",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "ema_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "mutation",
+    "rationale": "Self-aug Transformer evaluated with EMA weights",
+    "score": 0.788957,
+    "f1_at_05": 0.781023,
+    "auc": 0.878381,
+    "n_seeds": 5,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c7_tf_selfaug_ema_s11/oof.csv",
+      "compliant_results/c7_tf_selfaug_ema_s22/oof.csv",
+      "compliant_results/c7_tf_selfaug_ema_s33/oof.csv",
+      "compliant_results/c7_tf_selfaug_ema_s44/oof.csv",
+      "compliant_results/c7_tf_selfaug_ema_s55/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c8_tcn_mp30",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "dilated_tcn",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->tcn->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_sup",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "ai_hypothesis",
+    "rationale": "Dilated multi-scale 1D TCN on 4 modalities (sq384); mp30 omitted due to pre-fix mod_order bug",
+    "score": 0.82559,
+    "f1_at_05": 0.810126,
+    "auc": 0.899318,
+    "n_seeds": 5,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c8_tcn_mp30_s11/oof.csv",
+      "compliant_results/c8_tcn_mp30_s22/oof.csv",
+      "compliant_results/c8_tcn_mp30_s33/oof.csv",
+      "compliant_results/c8_tcn_mp30_s44/oof.csv",
+      "compliant_results/c8_tcn_mp30_s55/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c8_tcn_mp30_both_selfaug",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "dilated_tcn",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->tcn->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean",
+        "vjepa_rect_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04",
+        "self_aug_mod_span_chan_warp",
+        "fgm_adv_perturb"
+      ],
+      "training_objective": "bce_beh9_selfaug_ema",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "crossover",
+    "rationale": "Dilated TCN + sq384+rect V-JEPA + self-aug (pre-fix mod_order)",
+    "score": 0.80305,
+    "f1_at_05": 0.814643,
+    "auc": 0.898073,
+    "n_seeds": 5,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c8_tcn_mp30_both_selfaug_s11/oof.csv",
+      "compliant_results/c8_tcn_mp30_both_selfaug_s22/oof.csv",
+      "compliant_results/c8_tcn_mp30_both_selfaug_s33/oof.csv",
+      "compliant_results/c8_tcn_mp30_both_selfaug_s44/oof.csv",
+      "compliant_results/c8_tcn_mp30_both_selfaug_s55/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "c8_tf_mp30_causal_jepa",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dual_path_stream_encoder",
+        "transformer_1l",
+        "cross_modal_attention"
+      ],
+      "architecture_edges": [
+        "stream->transformer->att_pool",
+        "stream->win_stats->fuse",
+        "streams->cross_modal_attn->head_bin_beh9"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "vjepa_sq384_tmean"
+      ],
+      "feature_groups": [
+        "temporal_seq_diff",
+        "window_summary_stats_4"
+      ],
+      "preprocessing_stages": [
+        "fold_zscore_clip",
+        "mod_specific_in_drop",
+        "mixup_04"
+      ],
+      "training_objective": "bce_beh9_jepa_causal",
+      "training_schedule": "adamw_cosine_8ep",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0003,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_beh9_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_beh9_avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "crossover",
+    "rationale": "Transformer combining causal i.i.d. + joint JEPA on 4 modalities (pre-fix mod_order)",
+    "score": 0.817711,
+    "f1_at_05": 0.808208,
+    "auc": 0.895989,
+    "n_seeds": 5,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/c8_tf_mp30_causal_jepa_s11/oof.csv",
+      "compliant_results/c8_tf_mp30_causal_jepa_s22/oof.csv",
+      "compliant_results/c8_tf_mp30_causal_jepa_s33/oof.csv",
+      "compliant_results/c8_tf_mp30_causal_jepa_s44/oof.csv",
+      "compliant_results/c8_tf_mp30_causal_jepa_s55/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "gbdt_kinematic",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "tree",
+      "architecture_stages": [
+        "lgbm_bin",
+        "lgbm_beh9",
+        "catboost_bin"
+      ],
+      "architecture_edges": [
+        "tab_stats->lgbm_bin_beh9_cat"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps"
+      ],
+      "feature_groups": [
+        "window_kinematic_stats_9",
+        "fold_pca_coords"
+      ],
+      "preprocessing_stages": [
+        "per_fold_pca"
+      ],
+      "training_objective": "gbdt_bin_beh9_cat",
+      "training_schedule": "gbdt_fixed_trees",
+      "eval_weights": "tree_ensemble",
+      "inference_stages": [
+        "single_window_forward",
+        "gbdt_3model_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->gbdt_3avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "baseline",
+    "rationale": "Kinematic GBDT (LGBM bin/beh9 + CatBoost) on sam3d+wilor+mp + fold PCA",
+    "score": 0.822402,
+    "f1_at_05": 0.823005,
+    "auc": 0.893259,
+    "n_seeds": 1,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/gbdt_kinematic/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "gbdt_kinematic_mp30",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "tree",
+      "architecture_stages": [
+        "lgbm_bin",
+        "lgbm_beh9",
+        "catboost_bin"
+      ],
+      "architecture_edges": [
+        "tab_stats->lgbm_bin_beh9_cat"
+      ],
+      "representations": [
+        "sam3d_body_8fps",
+        "wilor360_hands_16fps",
+        "mp_image_10fps",
+        "mp30_isolated_30fps"
+      ],
+      "feature_groups": [
+        "window_kinematic_stats_9",
+        "fold_pca_coords",
+        "within_window_mp30_signals_28",
+        "body_centered_mp30_coords"
+      ],
+      "preprocessing_stages": [
+        "per_fold_pca",
+        "aspect_16_9_body_scale"
+      ],
+      "training_objective": "gbdt_bin_beh9_cat",
+      "training_schedule": "gbdt_fixed_trees",
+      "eval_weights": "tree_ensemble",
+      "inference_stages": [
+        "single_window_forward",
+        "gbdt_3model_prob_avg",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->gbdt_3avg->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "mutation",
+    "rationale": "Add strictly per-window 30 fps isolated MediaPipe signals + body coords to kinematic GBDT",
+    "score": 0.818585,
+    "f1_at_05": 0.824079,
+    "auc": 0.896739,
+    "n_seeds": 1,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "compliant_results/gbdt_kinematic_mp30/oof.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "lora5:exp1",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dinov3_vitl_lora"
+      ],
+      "architecture_edges": [
+        "pixels->dinov3_lora->head_bin"
+      ],
+      "representations": [
+        "raw_pixels_dino"
+      ],
+      "feature_groups": [
+        "pixel_spatial_frames"
+      ],
+      "preprocessing_stages": [
+        "imagenet_norm"
+      ],
+      "training_objective": "pixel_lora_sup",
+      "training_schedule": "adamw_cosine_3ep_lora",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0001,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_prob_only",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_prob->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "baseline",
+    "rationale": "5-fold DINOv3 ViT-L LoRA spatial frames baseline",
+    "score": 0.738428,
+    "f1_at_05": 0.701813,
+    "auc": 0.813269,
+    "n_seeds": 1,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "campaign_data/windows.csv"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "id": "lora5:exp2b",
+    "schema_id": "ds4-compliant-win-v1",
+    "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+    "cohort": {
+      "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+      "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+      "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+      "evaluator_sha256": "6f08586e2582d10ef0ea1a77183e75ab0a9c517cf50b4516a919759e801c76e7",
+      "metric": "nested_cv_window_macro_f1",
+      "direction": "maximize",
+      "fidelity": "full_5fold",
+      "aggregation_id": "mean_logit_across_seeds_v1"
+    },
+    "design": {
+      "model_family": "neural",
+      "architecture_stages": [
+        "dinov3_vitl_lora"
+      ],
+      "architecture_edges": [
+        "pixels->dinov3_lora->head_bin"
+      ],
+      "representations": [
+        "raw_pixels_dino"
+      ],
+      "feature_groups": [
+        "pixel_spatiotemporal_tubes"
+      ],
+      "preprocessing_stages": [
+        "imagenet_norm"
+      ],
+      "training_objective": "pixel_lora_sup",
+      "training_schedule": "adamw_cosine_3ep_lora",
+      "eval_weights": "online_weights",
+      "learning_rate": 0.0002,
+      "inference_stages": [
+        "single_window_forward",
+        "bin_prob_only",
+        "nested_oof_threshold"
+      ],
+      "inference_edges": [
+        "single_window->bin_prob->thr"
+      ]
+    },
+    "status": "complete",
+    "origin": "baseline",
+    "rationale": "5-fold DINOv3 ViT-L LoRA spatio-temporal baseline",
+    "score": 0.767582,
+    "f1_at_05": 0.703257,
+    "auc": 0.843914,
+    "n_seeds": 1,
+    "evaluation_valid": true,
+    "score_verified": true,
+    "aggregation_complete": true,
+    "verification_passed": true,
+    "evidence_refs": [
+      "campaign_data/windows.csv"
+    ]
+  }
+]

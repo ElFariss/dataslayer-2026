@@ -351,5 +351,17 @@ Goal: better hand geometry for the temporal model (side-view hands overlap in Me
   - Calculator-selected Round-1 batch: `gbdt_kinematic_mp30`, `c8_tf_mp30_causal_jepa`, `c8_gru_mp30`, and exploration `c8_tcn_mp30_both_selfaug`.
 - **New strictly per-window 30 fps features & TCN**: `scripts/mp30_win_feats.py` (28 kinematic signals + 39 body-centered coords, `batch=1` diff `0.0e+00`) integrated into `scripts/46_compliant_win.py` (+ dilated multi-scale 1D TCN encoder, smoke `max_compliance_diff=0.0`, fold-0 2-ep `AUC 0.8859`) and `scripts/47_compliant_gbdt.py`.
 - **Launched Round-1 durable training**:
-  - L40 GPU 1 `tmux` `ds4-c8-mp30`: 5-seed `c8_tf_mp30_causal_jepa`, `c8_gru_mp30`, `c8_tcn_mp30_both_selfaug`, `c8_tcn_mp30` → marker `C8_MP30_DONE`.
-  - Local CPU `tmux` `ds4-gbdt-mp30`: `gbdt_kinematic_mp30` → marker `compliant_results/GBDT_MP30_DONE`.
+  - L40 GPU 1 `tmux` `ds4-c8-mp30`: **DONE** (`22:10 WIB`).
+  - L40 CPU `tmux` `ds4-gbdt-mp30`: **DONE** (`21:44 WIB`, 333.8s, `dim=1746`).
+
+## 21 Nov 00:30 — Round-2 Pareto audit, TCN #1 incumbent (0.8256), ensemble 0.8424, and real 5-modality `mp30` fix
+- **Round-1 completed results**:
+  - **`c8_tcn_mp30`** (5 seeds, Dilated 1D TCN): **F1_nest 0.8256, AUC 0.8993** — new #1 single compliant family and new Front-0 incumbent (beating `lora3:vjg_lora3_sq_k12_s44` `0.8241` and `gbdt_kinematic` `0.8224`).
+  - `gbdt_kinematic_mp30` (L40 CPU, real 30 fps `mp30`, `dim=1746`): F1_nest `0.8186`, F1@0.5 `0.8241`, **AUC `0.8967`** (+0.0034 AUC over `gbdt_kinematic`).
+  - `c8_tf_mp30_causal_jepa`: F1_nest `0.8177`, AUC `0.8960`; `c8_tcn_mp30_both_selfaug`: F1_nest `0.8030`, F1@0.5 `0.8146`, AUC `0.8981`.
+- **Silent bug caught & fixed**: `c8_gru_mp30` matched `c7_gru_base` to 16 decimals because `scripts/46_compliant_win.py` line 825 filtered `mod_order` to `("sam3d", "wilor", "mp", "vjepa")`, silently dropping `"mp30"`. Excluded duplicate `c8_gru_mp30` from `48_compliant_ensemble.py` and `51_pareto_audit.py`; fixed `46_compliant_win.py` to include `"mp30"` + assert zero dropped modalities + log `"mod_order"` in `result.json`.
+- **Deduplicated Compliant Ensembles (`scripts/48_compliant_ensemble.py`)**:
+  - **`strict5f_stack` (100% 5-fold aligned)**: **F1_nest 0.8303**, F1@0.5 `0.8307`, **AUC 0.9060** (beats 5-LoRA baseline `0.8276` strictly on 5-fold features!).
+  - **`full_stack (3f+5f)`**: **F1_nest 0.8424**, **F1@0.5 0.8472**, **AUC 0.9183** → updated held `submissions/sub_compliant_v1.csv` (`274/1515 = 18.1%` pos).
+- **Round-2 Pareto audit (`pareto_research/round-002-*`, 28 designs, 8 fronts)**: Front 0 = `c8_tcn_mp30` (`0.8256`), `gbdt_kinematic` (`0.8224`), `gbdt_kinematic_mp30` (`0.8186`).
+- **Active on L40**: `ds4-jepa-lora` (GPU 2, `vjg_jepa_h2_rect256` finished fold 0 `max_abs_diff=4.506e-05`, now on `f=1 ep=1/3`) and newly launched `ds4-c9-real-mp30` (GPU 1, 5-seed `c9_tcn_mp30_causal_jepa`, `c9_tcn_mp30`, `c9_tcn_both`, `c9_gru_mp30` with real 5-modality `mp30`).
