@@ -302,3 +302,54 @@ Goal: better hand geometry for the temporal model (side-view hands overlap in Me
   and 7,9,10,11 on GPU2 (2 at a time); `ds4-sam3d-fix` runs parts 2, 8 on GPU1 and, once all 12 logs show SAM3D_DONE,
   builds `sam3d` features and the s3d_* temporal families. Marker `sam3d_finished.txt` / `sam3d_FAILED.txt`.
   (Killing a runner shell closes its tmux session and kills its workers — never kill a runner to "detach" workers.)
+- SAM 3D Body results (19 Nov 17:45 WIB; 8 frames/window, torso-frame features; OOF hybrid / group, 5 seeds):
+  **s3d_pose_tf (pose only, no video) 0.9568 / 0.9742** (best single family), s3d_vjepa+mp+pose_tf 0.9447 / 0.9642,
+  s3d_vjepa+pose_tf 0.9461 / 0.9636. Blends: mean(s3d_pose, w360 WiLoR) 0.9626 / 0.9802; equal thirds broad /
+  s3d_pose / WiLoR 0.9598 / 0.9803; 0.5 broad + 0.5 s3d_pose 0.9622 / 0.9775. Not submitted yet.
+- SeedVR2 folds: PSNR fold0 34.84, fold1 34.19, fold2 33.58 (bicubic 33.50 / 32.78 / 32.68). Upscaling at ~20 s/window
+  (2 processes, GPU0): fold 0 train done, fold 1 train nearly done at 17:40; fold 2 train + test remain (~10 h).
+
+## 20 Nov — rules finding + SR move
+- FAQ: independent prediction per test sample; FAQ 68: test data only for inference (no analysis, e.g. resolution or
+  colour checks). Group decode, test chains, cross-second test-time models and the test-resolution probes are not
+  allowed → B / C2 / E1 are not valid finals. HANDOFF.md rewritten around this (compliance table, reusable per-window
+  features, compliant next steps).
+- SeedVR2 moved off the L40 (19 Nov 17:40): L40 had done 2,074 train windows (one of two processes per fold OOMed at
+  start). Colab L4 job `ds4-sr-c5` (`colab/colab_sr_job.py`, builder `scripts/45`) finished all 1,515 test windows
+  (28.9 s/window) → `wilorsr_test_part0C.npz` (local `sr_feats/`, L40 `wilor/`). 4,382 train windows remain
+  (`colab/sr_ids/rem_fold*.csv`). Launch pitfalls fixed in the template: options after the script name, uv targeting the
+  system Python 3.13, `os.execv` replacing the Colab kernel, uploads > ~50 MB / into missing dirs, empty `.done` marker.
+
+## 20 Nov afternoon — Strictly compliant per-window continuation & durable L40 training launch
+- **Compliance catch**: `scripts/33_mp30_extract.py` ran `RunningMode.VIDEO` across `test_chains.csv`, tainting `mp30_test.npz` and `sig_test.npz` under independent-prediction / FAQ 68 rules. Excluded from all compliant models; fixed via `scripts/50_mp30_compliant.py`.
+- **HF checkpoint audit**: `/tmp/ds4-faris/hf/hub/models--facebook--vjepa2-vitg-fpc64-384-ssv2/snapshots/*/model.safetensors` contains **199 `vjepa2.predictor.*` keys** (`mask_tokens`, `predictor_embeddings`, 12 predictor blocks) and 63 `pooler` keys, enabling true pixel-space JEPA domain adaptation without a separate predictor download.
+- **Compliant Kinematic GBDT** (`scripts/47_compliant_gbdt.py`, local CPU, 815.3s on `sam3d + wilor360 + mp` + per-fold PCA): `gbdt_kinematic` **F1_nest 0.8224** (`lgb_beh9` **0.8241**, `cat_bin` 0.8109, `lgb_bin` 0.8088), **AUC 0.8933**; cut `Repeated_Peeking` sec≥7 error from `0.864` (5 V-JEPA LoRAs) to `0.510`. Output: `compliant_results/gbdt_kinematic/`.
+- **Compliant Dual-Path Neural Ablations** (`scripts/46_compliant_win.py`, L40, `--epochs 8 --lr 3e-4 --mixup 0.4 --score-mode comb`, `batch_size=1` compliance `max_abs_diff <= 3.6e-7`):
+  - Ridge probe insight (`sam3d` `0.8057 @ alpha=10` vs `vjepa` `0.7575 @ alpha=5000`) drove dual-path temporal + window-stats architecture with modality-specific dropout/WD (`sam3d: 0.25/0.05`, `wilor/mp: 0.45/0.15`, `vjepa: 0.55/0.25`) + Mixup 0.4.
+  - `c0_all_base` (5 seeds): **F1_nest 0.8164**, F1@0.5 0.8097, **AUC 0.8977** (beats `c0_sam3d` 0.8006, `c0_s3d_vjepa` 0.8027, `c0_vjepa_mp` 0.7671).
+  - `c1_jepa_within` (3 seeds): F1_nest 0.8129, AUC 0.8934.
+  - `c2_jepa_future` (Stage-1 SSL + LR throttle): 0.7892 → fixed in `c2b_jepa_joint` (joint multi-task): **F1_nest 0.8150**, AUC 0.8939.
+  - `c3_causal` (4-group non-i.i.d. batches): 0.7719 → fixed in `c3b_causal_iid` (i.i.d. SupCon + GRL): **F1_nest 0.8172**, AUC 0.8943.
+  - `c4_selfaug` (3 seeds, mod/span/chan drop + speed warp + FGM + EMA): F1_nest 0.8037, **F1@0.5 0.8136**, AUC 0.8972, Peek err **0.508** (`+ c0_all_base` → F1@0.5 0.8179, AUC 0.8995).
+  - `c5b_distill` (3 seeds, 4-way fold-strict inner-CV cross-second teacher `0.8924–0.9211` inner-OOF F1): F1_nest 0.8035, AUC 0.8926.
+  - `c6_combined` (5/5 seeds: **F1_nest 0.8079**, AUC **0.8975**) & `c6_combined_gru` (5/5 seeds: F1_nest 0.8016, AUC 0.8927, `UseSW` err **0.227**) combining `--self-aug 1` + joint JEPA + i.i.d. causal.
+- **Compliant Ensembles (`scripts/48_compliant_ensemble.py`)**:
+  - `strict5f_new_only`: **F1_nest 0.8197**, AUC 0.9018; `strict5f_diverse`: F1@0.5 **0.8285**, AUC **0.9037**.
+  - `full_struct` (3f+5f): F1_nest 0.8308, F1@0.5 0.8315, **AUC 0.9163**; `full_stack`: **F1_nest 0.8325**, **F1@0.5 0.8387**, AUC 0.9144.
+  - Wrote **held** submission `submissions/sub_compliant_v1.csv` (1515 rows, 282/1515 = 18.6% pos, NOT submitted).
+- **Launched 3 durable `tmux` sessions on L40 (17:21 WIB)**:
+  1. `ds4-jepa-lora` (GPU 2): `scripts/49_vjepa_jepa_lora.py` (`vjg_jepa_h2_rect256` then `vjg_jepa_h2_sq384`, 5-fold `target_h2` + `beh9` + native `VJEPA2Predictor` JEPA + fold-strict distillation). Smoke passed (`10.6G` VRAM, `max_abs_diff=8.64e-6`). Currently in `f=0 ep=3/3`.
+  2. `ds4-feat-sweep` (GPU 1): **DONE** (`19:09 WIB`, 40 `c7_*` runs synced). Key finding: `c7_gru_base` **0.8167 / AUC 0.8967** (#2 neural), `c7_both_base` 0.8096, `c7_rect_base` 0.8094; all `--eval-ema 1` runs lagged (`0.7649–0.8014`) at 8 epochs.
+  3. `ds4-mp30-clean` (CPU 32w): **DONE** (`18:08 WIB`) → `stage_l40/pose/mp30_clean_{train,test}.npz` (`(6456, 30, 220)`, `nose_vis=0.985`, `hand_vis=0.735`).
+
+## 20 Nov evening — Non-dominated Pareto audit, 30 fps mp30/TCN round-1 launch & git push
+- **Updated Ensemble (`scripts/48_compliant_ensemble.py` with `c7_gru_base` / `c7_both_base` / `c7_rect_base`)**:
+  - `strict5f_diverse`: **F1_nest 0.8220**, F1@0.5 0.8284, **AUC 0.9037**.
+  - `full_struct (3f+5f)`: **F1_nest 0.8321**, AUC **0.9163**; `full_stack (3f+5f)`: **F1_nest 0.8346**, F1@0.5 0.8383, AUC 0.9136 → updated held `submissions/sub_compliant_v1.csv` (`274/1515 = 18.1%` pos).
+- **Non-Dominated Research Pareto Audit (`scripts/51_pareto_audit.py` + `pareto_research/round-001-*`)**:
+  - Frozen 6-group descriptor schema `ds4-compliant-win-v1` across 24 completed 5-fold designs (`9` Pareto fronts; Front 0 = `gbdt_kinematic`, Front 1 = `c3b_causal_iid`, `c7_gru_base`, `c0_s3d_vjepa`, `c0_sam3d`, `lora5:exp2b`, `lora5:exp1`).
+  - Calculator-selected Round-1 batch: `gbdt_kinematic_mp30`, `c8_tf_mp30_causal_jepa`, `c8_gru_mp30`, and exploration `c8_tcn_mp30_both_selfaug`.
+- **New strictly per-window 30 fps features & TCN**: `scripts/mp30_win_feats.py` (28 kinematic signals + 39 body-centered coords, `batch=1` diff `0.0e+00`) integrated into `scripts/46_compliant_win.py` (+ dilated multi-scale 1D TCN encoder, smoke `max_compliance_diff=0.0`, fold-0 2-ep `AUC 0.8859`) and `scripts/47_compliant_gbdt.py`.
+- **Launched Round-1 durable training**:
+  - L40 GPU 1 `tmux` `ds4-c8-mp30`: 5-seed `c8_tf_mp30_causal_jepa`, `c8_gru_mp30`, `c8_tcn_mp30_both_selfaug`, `c8_tcn_mp30` → marker `C8_MP30_DONE`.
+  - Local CPU `tmux` `ds4-gbdt-mp30`: `gbdt_kinematic_mp30` → marker `compliant_results/GBDT_MP30_DONE`.

@@ -1,0 +1,102 @@
+{
+ "name": "c0_s3d_vjepa_s33",
+ "score_mode": "comb",
+ "args": {
+  "data": "/tmp/ds4-faris/seqdata",
+  "out": "/tmp/ds4-faris/compliant_runs",
+  "name": "c0_s3d_vjepa_s33",
+  "feats": "sam3d,vjepa",
+  "emb": "sq384",
+  "enc_type": "transformer",
+  "hidden": 128,
+  "drop": 0.35,
+  "in_drop": 0.3,
+  "epochs": 8,
+  "pretrain_epochs": 0,
+  "bs": 128,
+  "lr": 0.0003,
+  "wd": 0.05,
+  "wd_scale": 1.0,
+  "mixup": 0.4,
+  "seed": 33,
+  "folds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "score_mode": "comb",
+  "jepa_within": 0.0,
+  "jepa_xmodal": 0.0,
+  "jepa_future": 0.0,
+  "causal_cf": 0.0,
+  "causal_adv": 0.0,
+  "self_aug": 0,
+  "distill": 0.0,
+  "distill_hid": 0.0,
+  "verify_compliance": false,
+  "log_val_curve": false
+ },
+ "f1_win_nested": 0.8063447425710888,
+ "f1_comb_nested": 0.8063447425710888,
+ "f1_bin_only_nested": 0.8010573126756253,
+ "f1_win_05": 0.8016154521510097,
+ "auc_win": 0.8921933875865466,
+ "auc_comb": 0.8921933875865466,
+ "auc_bin_only": 0.8862861154080582,
+ "thrs": [
+  0.7322,
+  0.7374,
+  0.6509,
+  0.771,
+  0.738
+ ],
+ "per_fold_f1": {
+  "0": 0.8285,
+  "1": 0.8259,
+  "2": 0.7585,
+  "3": 0.7688,
+  "4": 0.8456
+ },
+ "behavior_err": {
+  "Checking_Smartwatch": {
+   "all_err": 0.0997,
+   "sec7p_err": 0.1636
+  },
+  "Looking_Around": {
+   "all_err": 0.0725,
+   "sec7p_err": 0.1089
+  },
+  "Looking_Under_the_Desk": {
+   "all_err": 0.0649,
+   "sec7p_err": 0.0728
+  },
+  "Reading_Hidden_Notes": {
+   "all_err": 0.2836,
+   "sec7p_err": 0.4386
+  },
+  "Repeated_Peeking": {
+   "all_err": 0.3639,
+   "sec7p_err": 0.622
+  },
+  "Thinking": {
+   "all_err": 0.0668,
+   "sec7p_err": 0.0676
+  },
+  "Using_Smartwatch": {
+   "all_err": 0.1685,
+   "sec7p_err": 0.265
+  },
+  "Writing_Answers": {
+   "all_err": 0.052,
+   "sec7p_err": 0.0659
+  }
+ },
+ "angle_err": {
+  "front": 0.1356,
+  "side": 0.1581
+ },
+ "max_compliance_diff": 0.0,
+ "seconds": 40.7
+}

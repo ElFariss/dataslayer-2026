@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "id": "ds4-compliant-win-v1",
+  "description": "Frozen 6-group structural descriptor schema for strictly compliant single-window Data Slayer 4.0 exam-cheating classification on 5-fold GroupKFold (target_h2).",
+  "groups": [
+    {
+      "name": "model_architecture",
+      "weight": 1,
+      "fields": [
+        {
+          "name": "model_family",
+          "type": "categorical",
+          "choices": [
+            "linear",
+            "tree",
+            "neural",
+            "hybrid"
+          ]
+        },
+        {
+          "name": "architecture_stages",
+          "type": "set",
+          "choices": [
+            "dual_path_stream_encoder",
+            "transformer_1l",
+            "bigru_1l",
+            "dilated_tcn",
+            "cross_modal_attention",
+            "vjepa2_vitg_lora",
+            "vjepa2_native_predictor",
+            "dinov3_vitl_lora",
+            "attentive_pooler",
+            "lgbm_bin",
+            "lgbm_beh9",
+            "catboost_bin",
+            "linear_probe"
+          ]
+        },
+        {
+          "name": "architecture_edges",
+          "type": "set",
+          "choices": [
+            "stream->transformer->att_pool",
+            "stream->bigru->att_pool",
+            "stream->tcn->att_pool",
+            "stream->win_stats->fuse",
+            "streams->cross_modal_attn->head_bin_beh9",
+            "pixels->vitg_lora->pooler->head_bin_beh9",
+            "pixels->vitg_lora->predictor->jepa_loss",
+            "pixels->dinov3_lora->head_bin",
+            "tab_stats->lgbm_bin_beh9_cat"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "representations",
+      "weight": 1,
+      "fields": [
+        {
+          "name": "representations",
+          "type": "set",
+          "choices": [
+            "sam3d_body_8fps",
+            "wilor360_hands_16fps",
+            "mp_image_10fps",
+            "mp30_isolated_30fps",
+            "vjepa_sq384_tmean",
+            "vjepa_rect_tmean",
+            "raw_pixels_rect256",
+            "raw_pixels_sq384",
+            "raw_pixels_dino"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "features",
+      "weight": 1,
+      "fields": [
+        {
+          "name": "feature_groups",
+          "type": "set",
+          "choices": [
+            "temporal_seq_diff",
+            "window_summary_stats_4",
+            "window_kinematic_stats_9",
+            "within_window_mp30_signals_28",
+            "body_centered_mp30_coords",
+            "fold_pca_coords",
+            "pixel_spatiotemporal_tubes",
+            "pixel_spatial_frames"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "preprocessing",
+      "weight": 1,
+      "fields": [
+        {
+          "name": "preprocessing_stages",
+          "type": "set",
+          "choices": [
+            "fold_zscore_clip",
+            "mod_specific_in_drop",
+            "mixup_04",
+            "self_aug_mod_span_chan_warp",
+            "fgm_adv_perturb",
+            "phase_safe_jitter_12f",
+            "aspect_16_9_body_scale",
+            "per_fold_pca",
+            "imagenet_norm"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "training_recipe",
+      "weight": 1,
+      "fields": [
+        {
+          "name": "training_objective",
+          "type": "categorical",
+          "choices": [
+            "bce_beh9_sup",
+            "bce_beh9_jepa_within",
+            "bce_beh9_jepa_stage1_ssl",
+            "bce_beh9_jepa_joint",
+            "bce_beh9_causal_grouped",
+            "bce_beh9_causal_iid",
+            "bce_beh9_selfaug_ema",
+            "bce_beh9_distill",
+            "bce_beh9_combined_jepa_causal_selfaug",
+            "bce_beh9_jepa_causal",
+            "gbdt_bin_beh9_cat",
+            "pixel_lora_sup",
+            "pixel_lora_jepa_distill"
+          ]
+        },
+        {
+          "name": "training_schedule",
+          "type": "categorical",
+          "choices": [
+            "adamw_cosine_8ep",
+            "adamw_cosine_12ep",
+            "adamw_cosine_ssl_2stage",
+            "adamw_cosine_3ep_lora",
+            "gbdt_fixed_trees"
+          ]
+        },
+        {
+          "name": "eval_weights",
+          "type": "categorical",
+          "choices": [
+            "online_weights",
+            "ema_weights",
+            "tree_ensemble"
+          ]
+        },
+        {
+          "name": "learning_rate",
+          "type": "number",
+          "scale": "log",
+          "min": 1e-05,
+          "max": 0.1,
+          "when": {
+            "model_family": [
+              "neural",
+              "hybrid"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "inference_composition",
+      "weight": 1,
+      "fields": [
+        {
+          "name": "inference_stages",
+          "type": "set",
+          "choices": [
+            "single_window_forward",
+            "bin_beh9_prob_avg",
+            "bin_prob_only",
+            "gbdt_3model_prob_avg",
+            "nested_oof_threshold"
+          ]
+        },
+        {
+          "name": "inference_edges",
+          "type": "set",
+          "choices": [
+            "single_window->bin_beh9_avg->thr",
+            "single_window->bin_prob->thr",
+            "single_window->gbdt_3avg->thr"
+          ]
+        }
+      ]
+    }
+  ]
+}

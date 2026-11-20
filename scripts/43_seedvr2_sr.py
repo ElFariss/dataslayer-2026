@@ -247,7 +247,10 @@ def cmd_infer(a):
     mi = pd.Series(np.arange(len(mp["ids"])), index=mp["ids"].astype(str))
     if a.split == "train":
         f3 = pd.read_csv(a.folds3).drop_duplicates("subject").set_index("subject").fold3
-        if a.fold not in ("all", "none"):
+        if a.ids_file:   # explicit window list (e.g. the windows left over when a job moved hosts)
+            keep = set(pd.read_csv(a.ids_file, header=None)[0].astype(str))
+            w = w[w.clip_id.astype(str).isin(keep)]
+        elif a.fold not in ("all", "none"):
             w = w[w.subject.map(f3) == int(a.fold)]
         ids = w.clip_id.astype(str).tolist()
         items = [[str(Path(a.frames_root) / rr.frames_dir.split("data_frames/", 1)[1] /
@@ -297,6 +300,7 @@ def main():
     ap.add_argument("--faris-data", default="/home/fariselhakim/.cache/kagglehub/competitions/data-slayer-4")
     ap.add_argument("--mp16", default="/tmp/ds4-faris/mp16")
     ap.add_argument("--fold", default="0")
+    ap.add_argument("--ids-file", default="")
     ap.add_argument("--split", default="train")
     ap.add_argument("--part", type=int, default=0)
     ap.add_argument("--nparts", type=int, default=1)

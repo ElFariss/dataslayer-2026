@@ -1,0 +1,1326 @@
+{
+  "schema_version": 1,
+  "operation": "distance",
+  "implementation_status": "untested",
+  "calculator_sha256": "a27d1523e0939dfdcb56c7cb217b1632c57a2e7498b01b82bbde4b10ad52f663",
+  "schema_id": "ds4-compliant-win-v1",
+  "schema_sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8",
+  "settings": {
+    "neighbors": 5
+  },
+  "inputs": {
+    "schema": {
+      "path": "/home/parasite/Project/Competition/dataslayer-2026/pareto_research/descriptors.json",
+      "sha256": "3d412a5d71d92ec02fcb4fbdf212f45cbd8ed6c3600b819b2a6ed03d0c1328b8"
+    },
+    "archive": {
+      "path": "/home/parasite/Project/Competition/dataslayer-2026/pareto_research/round-001-archive.json",
+      "sha256": "815c893828bf49af7cd88eb0f8cc000c9b05a29e9ac08b7af3f56457ddb06807"
+    },
+    "candidates": {
+      "path": "/home/parasite/Project/Competition/dataslayer-2026/pareto_research/round-001-proposals.json",
+      "sha256": "b8f6e007182faa9becba887e875c8240c5949a3045e9a5c3347e2e9f2cc94633"
+    },
+    "pending": {
+      "path": "/home/parasite/Project/Competition/dataslayer-2026/pareto_research/round-001-pending.json",
+      "sha256": "9bbc9574704096aaf48e387da1386f51d08dec29ec3910f625062bce81e40c9f"
+    }
+  },
+  "cohort": {
+    "protocol_sha256": "f7faac806758b9ad291a74dd609869572d1f7d3ea22483a62a50258988087e21",
+    "data_sha256": "94e5033ead0b46cba4e95fdbda1ae2b4110249ccd47de345818097e96d380572",
+    "split_sha256": "2e75afb3ea65b15776740edf4c80aa8209579f2592a9e17a7f5d43a78cfd8820",
+    "evaluator_sha256": "d56c9f854ad363040810bbac65e00230a950cd96be4ae15848b7cc5995fdef1e",
+    "metric": "nested_cv_window_macro_f1",
+    "direction": "maximize",
+    "fidelity": "full_5fold",
+    "aggregation_id": "mean_logit_across_seeds_v1"
+  },
+  "reference_snapshot": "7654b8ba5de09ad40751465b44d4a94fc831d6484c8d0be9ebe2d57e8b3248fa",
+  "distances": [
+    {
+      "id": "c8_gru_mp30",
+      "design_id": "306fa0dd37a81e86d8a7ea9a9640f2c1a41b52886e35f36a851311d46f21c8de",
+      "novelty": 0.22111111111111112,
+      "minimum_distance": 0.15833333333333333,
+      "bootstrap_convention": false,
+      "neighbor_count": 5,
+      "duplicates": [],
+      "nearest": [
+        {
+          "id": "c7_gru_base",
+          "design_id": "dac1c5902b592635a456572a84a8ca969602fd5964b453f56e3478d9226cd56f",
+          "distance": 0.15833333333333333,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.0,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.0,
+                "architecture_edges": 0.0
+              }
+            },
+            "representations": {
+              "distance": 0.19999999999999996,
+              "fields": {
+                "representations": 0.19999999999999996
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.25,
+              "fields": {
+                "preprocessing_stages": 0.25
+              }
+            },
+            "training_recipe": {
+              "distance": 0.0,
+              "fields": {
+                "training_objective": 0.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c0_all_base",
+          "design_id": "37a267c5cbc9f313d1cff6bd14a8897d7aaf56087ebbd91380789ab678adfeb3",
+          "distance": 0.21388888888888888,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.3333333333333333,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.5,
+                "architecture_edges": 0.5
+              }
+            },
+            "representations": {
+              "distance": 0.19999999999999996,
+              "fields": {
+                "representations": 0.19999999999999996
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.25,
+              "fields": {
+                "preprocessing_stages": 0.25
+              }
+            },
+            "training_recipe": {
+              "distance": 0.0,
+              "fields": {
+                "training_objective": 0.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c7_both_base",
+          "design_id": "0972aa24898ef1804d4771f7e664e71c2de5ba782a4fa96afce173e03b7fa4d5",
+          "distance": 0.23611111111111113,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.3333333333333333,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.5,
+                "architecture_edges": 0.5
+              }
+            },
+            "representations": {
+              "distance": 0.33333333333333337,
+              "fields": {
+                "representations": 0.33333333333333337
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.25,
+              "fields": {
+                "preprocessing_stages": 0.25
+              }
+            },
+            "training_recipe": {
+              "distance": 0.0,
+              "fields": {
+                "training_objective": 0.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c6_combined_gru",
+          "design_id": "59085857e73d3d468049f8bba9f36dd7a2078ca3a9d3ab840faaff8f7add25b7",
+          "distance": 0.24166666666666667,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.0,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.0,
+                "architecture_edges": 0.0
+              }
+            },
+            "representations": {
+              "distance": 0.19999999999999996,
+              "fields": {
+                "representations": 0.19999999999999996
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.5,
+              "fields": {
+                "preprocessing_stages": 0.5
+              }
+            },
+            "training_recipe": {
+              "distance": 0.25,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c1_jepa_within",
+          "design_id": "26a56fe5d781388c8c50c63ec5e2f87a5318b2b438a611f69670b032342bbc6e",
+          "distance": 0.25555555555555554,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.3333333333333333,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.5,
+                "architecture_edges": 0.5
+              }
+            },
+            "representations": {
+              "distance": 0.19999999999999996,
+              "fields": {
+                "representations": 0.19999999999999996
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.25,
+              "fields": {
+                "preprocessing_stages": 0.25
+              }
+            },
+            "training_recipe": {
+              "distance": 0.25,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "c8_tcn_mp30",
+      "design_id": "ba239d9024a3f5cd91b9e4950a6199b66f7d89868d7ff0b68cdf3a3516a209e4",
+      "novelty": 0.23500000000000001,
+      "minimum_distance": 0.21388888888888888,
+      "bootstrap_convention": false,
+      "neighbor_count": 5,
+      "duplicates": [],
+      "nearest": [
+        {
+          "id": "c0_all_base",
+          "design_id": "37a267c5cbc9f313d1cff6bd14a8897d7aaf56087ebbd91380789ab678adfeb3",
+          "distance": 0.21388888888888888,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.3333333333333333,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.5,
+                "architecture_edges": 0.5
+              }
+            },
+            "representations": {
+              "distance": 0.19999999999999996,
+              "fields": {
+                "representations": 0.19999999999999996
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.25,
+              "fields": {
+                "preprocessing_stages": 0.25
+              }
+            },
+            "training_recipe": {
+              "distance": 0.0,
+              "fields": {
+                "training_objective": 0.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c7_gru_base",
+          "design_id": "dac1c5902b592635a456572a84a8ca969602fd5964b453f56e3478d9226cd56f",
+          "distance": 0.21388888888888888,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.3333333333333333,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.5,
+                "architecture_edges": 0.5
+              }
+            },
+            "representations": {
+              "distance": 0.19999999999999996,
+              "fields": {
+                "representations": 0.19999999999999996
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.25,
+              "fields": {
+                "preprocessing_stages": 0.25
+              }
+            },
+            "training_recipe": {
+              "distance": 0.0,
+              "fields": {
+                "training_objective": 0.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c7_both_base",
+          "design_id": "0972aa24898ef1804d4771f7e664e71c2de5ba782a4fa96afce173e03b7fa4d5",
+          "distance": 0.23611111111111113,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.3333333333333333,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.5,
+                "architecture_edges": 0.5
+              }
+            },
+            "representations": {
+              "distance": 0.33333333333333337,
+              "fields": {
+                "representations": 0.33333333333333337
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.25,
+              "fields": {
+                "preprocessing_stages": 0.25
+              }
+            },
+            "training_recipe": {
+              "distance": 0.0,
+              "fields": {
+                "training_objective": 0.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c1_jepa_within",
+          "design_id": "26a56fe5d781388c8c50c63ec5e2f87a5318b2b438a611f69670b032342bbc6e",
+          "distance": 0.25555555555555554,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.3333333333333333,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.5,
+                "architecture_edges": 0.5
+              }
+            },
+            "representations": {
+              "distance": 0.19999999999999996,
+              "fields": {
+                "representations": 0.19999999999999996
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.25,
+              "fields": {
+                "preprocessing_stages": 0.25
+              }
+            },
+            "training_recipe": {
+              "distance": 0.25,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c5b_distill",
+          "design_id": "67ed175ff98d44f071f88bb3faa36c5b297f6f4c9a722b58c50ec633d68b1bbb",
+          "distance": 0.25555555555555554,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.3333333333333333,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.5,
+                "architecture_edges": 0.5
+              }
+            },
+            "representations": {
+              "distance": 0.19999999999999996,
+              "fields": {
+                "representations": 0.19999999999999996
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.25,
+              "fields": {
+                "preprocessing_stages": 0.25
+              }
+            },
+            "training_recipe": {
+              "distance": 0.25,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "c8_tcn_mp30_both_selfaug",
+      "design_id": "a5f6c9636c7d0378c3c704620aabf97152aa1a065b2963d904dd5525bdfb0a1e",
+      "novelty": 0.25555555555555554,
+      "minimum_distance": 0.2222222222222222,
+      "bootstrap_convention": false,
+      "neighbor_count": 5,
+      "duplicates": [],
+      "nearest": [
+        {
+          "id": "c4_selfaug",
+          "design_id": "a67c50584bc325b5520154deae9616aeca35efde0553321eb3616bca7baa1e2a",
+          "distance": 0.2222222222222222,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.3333333333333333,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.5,
+                "architecture_edges": 0.5
+              }
+            },
+            "representations": {
+              "distance": 0.33333333333333337,
+              "fields": {
+                "representations": 0.33333333333333337
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.16666666666666663,
+              "fields": {
+                "preprocessing_stages": 0.16666666666666663
+              }
+            },
+            "training_recipe": {
+              "distance": 0.0,
+              "fields": {
+                "training_objective": 0.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c6_combined",
+          "design_id": "57c382e59c6847e3ac137e2b1f7ffc50725620821350d79ec8368391d84d6255",
+          "distance": 0.2638888888888889,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.3333333333333333,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.5,
+                "architecture_edges": 0.5
+              }
+            },
+            "representations": {
+              "distance": 0.33333333333333337,
+              "fields": {
+                "representations": 0.33333333333333337
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.16666666666666663,
+              "fields": {
+                "preprocessing_stages": 0.16666666666666663
+              }
+            },
+            "training_recipe": {
+              "distance": 0.25,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c6_combined_gru",
+          "design_id": "59085857e73d3d468049f8bba9f36dd7a2078ca3a9d3ab840faaff8f7add25b7",
+          "distance": 0.2638888888888889,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.3333333333333333,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.5,
+                "architecture_edges": 0.5
+              }
+            },
+            "representations": {
+              "distance": 0.33333333333333337,
+              "fields": {
+                "representations": 0.33333333333333337
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.16666666666666663,
+              "fields": {
+                "preprocessing_stages": 0.16666666666666663
+              }
+            },
+            "training_recipe": {
+              "distance": 0.25,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c7_tf_selfaug_ema",
+          "design_id": "8fe02dea40ea4d4156e5e2a30e75ba8a10d313c36857b59d421a6c537808abbc",
+          "distance": 0.2638888888888889,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.3333333333333333,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.5,
+                "architecture_edges": 0.5
+              }
+            },
+            "representations": {
+              "distance": 0.33333333333333337,
+              "fields": {
+                "representations": 0.33333333333333337
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.16666666666666663,
+              "fields": {
+                "preprocessing_stages": 0.16666666666666663
+              }
+            },
+            "training_recipe": {
+              "distance": 0.25,
+              "fields": {
+                "training_objective": 0.0,
+                "training_schedule": 0.0,
+                "eval_weights": 1.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c7_gru_selfaug_ema",
+          "design_id": "a2897cc582a0d0cc1392086a501777ad2b218042bf36da1cf57c8fab851b66cb",
+          "distance": 0.2638888888888889,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.3333333333333333,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.5,
+                "architecture_edges": 0.5
+              }
+            },
+            "representations": {
+              "distance": 0.33333333333333337,
+              "fields": {
+                "representations": 0.33333333333333337
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.16666666666666663,
+              "fields": {
+                "preprocessing_stages": 0.16666666666666663
+              }
+            },
+            "training_recipe": {
+              "distance": 0.25,
+              "fields": {
+                "training_objective": 0.0,
+                "training_schedule": 0.0,
+                "eval_weights": 1.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "c8_tf_mp30_causal_jepa",
+      "design_id": "4f08eb9b56e86a27797bd09bc430410ce01f6f46b7aaa2a4110296a56974db75",
+      "novelty": 0.19999999999999998,
+      "minimum_distance": 0.19999999999999998,
+      "bootstrap_convention": false,
+      "neighbor_count": 5,
+      "duplicates": [],
+      "nearest": [
+        {
+          "id": "c1_jepa_within",
+          "design_id": "26a56fe5d781388c8c50c63ec5e2f87a5318b2b438a611f69670b032342bbc6e",
+          "distance": 0.19999999999999998,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.0,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.0,
+                "architecture_edges": 0.0
+              }
+            },
+            "representations": {
+              "distance": 0.19999999999999996,
+              "fields": {
+                "representations": 0.19999999999999996
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.25,
+              "fields": {
+                "preprocessing_stages": 0.25
+              }
+            },
+            "training_recipe": {
+              "distance": 0.25,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c0_all_base",
+          "design_id": "37a267c5cbc9f313d1cff6bd14a8897d7aaf56087ebbd91380789ab678adfeb3",
+          "distance": 0.19999999999999998,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.0,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.0,
+                "architecture_edges": 0.0
+              }
+            },
+            "representations": {
+              "distance": 0.19999999999999996,
+              "fields": {
+                "representations": 0.19999999999999996
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.25,
+              "fields": {
+                "preprocessing_stages": 0.25
+              }
+            },
+            "training_recipe": {
+              "distance": 0.25,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c5b_distill",
+          "design_id": "67ed175ff98d44f071f88bb3faa36c5b297f6f4c9a722b58c50ec633d68b1bbb",
+          "distance": 0.19999999999999998,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.0,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.0,
+                "architecture_edges": 0.0
+              }
+            },
+            "representations": {
+              "distance": 0.19999999999999996,
+              "fields": {
+                "representations": 0.19999999999999996
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.25,
+              "fields": {
+                "preprocessing_stages": 0.25
+              }
+            },
+            "training_recipe": {
+              "distance": 0.25,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c3b_causal_iid",
+          "design_id": "d142e4821bf2d856cb03dbae46f2acb64a98d89ced6c3e35634c304b21be5b24",
+          "distance": 0.19999999999999998,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.0,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.0,
+                "architecture_edges": 0.0
+              }
+            },
+            "representations": {
+              "distance": 0.19999999999999996,
+              "fields": {
+                "representations": 0.19999999999999996
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.25,
+              "fields": {
+                "preprocessing_stages": 0.25
+              }
+            },
+            "training_recipe": {
+              "distance": 0.25,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c3_causal",
+          "design_id": "e7c04ae5b3aadb89dde8b68225f3ef39f93988f15087133401baf71016203f3f",
+          "distance": 0.19999999999999998,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.0,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.0,
+                "architecture_edges": 0.0
+              }
+            },
+            "representations": {
+              "distance": 0.19999999999999996,
+              "fields": {
+                "representations": 0.19999999999999996
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.25,
+              "fields": {
+                "preprocessing_stages": 0.25
+              }
+            },
+            "training_recipe": {
+              "distance": 0.25,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0,
+                "learning_rate": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gbdt_kinematic_mp30",
+      "design_id": "55c730b0205ac74bc084431e778a58d89845fbda5e0c1c7d71b633a5022e7045",
+      "novelty": 0.7233333333333334,
+      "minimum_distance": 0.20833333333333334,
+      "bootstrap_convention": false,
+      "neighbor_count": 5,
+      "duplicates": [],
+      "nearest": [
+        {
+          "id": "gbdt_kinematic",
+          "design_id": "3830edcf89ee3554376a78fd6e8e3dc2e8d1f8aa70ea3635a157bd42aaeeb2c7",
+          "distance": 0.20833333333333334,
+          "groups": {
+            "model_architecture": {
+              "distance": 0.0,
+              "fields": {
+                "model_family": 0.0,
+                "architecture_stages": 0.0,
+                "architecture_edges": 0.0
+              }
+            },
+            "representations": {
+              "distance": 0.25,
+              "fields": {
+                "representations": 0.25
+              }
+            },
+            "features": {
+              "distance": 0.5,
+              "fields": {
+                "feature_groups": 0.5
+              }
+            },
+            "preprocessing": {
+              "distance": 0.5,
+              "fields": {
+                "preprocessing_stages": 0.5
+              }
+            },
+            "training_recipe": {
+              "distance": 0.0,
+              "fields": {
+                "training_objective": 0.0,
+                "training_schedule": 0.0,
+                "eval_weights": 0.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.0,
+              "fields": {
+                "inference_stages": 0.0,
+                "inference_edges": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c7_pose_ema",
+          "design_id": "7da62d3d477e8a46906bc4d5d26e52c50cd6b2276a2772482468801b6af55b74",
+          "distance": 0.8333333333333334,
+          "groups": {
+            "model_architecture": {
+              "distance": 1.0,
+              "fields": {
+                "model_family": 1.0,
+                "architecture_stages": 1.0,
+                "architecture_edges": 1.0
+              }
+            },
+            "representations": {
+              "distance": 0.25,
+              "fields": {
+                "representations": 0.25
+              }
+            },
+            "features": {
+              "distance": 1.0,
+              "fields": {
+                "feature_groups": 1.0
+              }
+            },
+            "preprocessing": {
+              "distance": 1.0,
+              "fields": {
+                "preprocessing_stages": 1.0
+              }
+            },
+            "training_recipe": {
+              "distance": 1.0,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 1.0,
+                "eval_weights": 1.0,
+                "learning_rate": 1.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.75,
+              "fields": {
+                "inference_stages": 0.5,
+                "inference_edges": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c1_jepa_within",
+          "design_id": "26a56fe5d781388c8c50c63ec5e2f87a5318b2b438a611f69670b032342bbc6e",
+          "distance": 0.8583333333333334,
+          "groups": {
+            "model_architecture": {
+              "distance": 1.0,
+              "fields": {
+                "model_family": 1.0,
+                "architecture_stages": 1.0,
+                "architecture_edges": 1.0
+              }
+            },
+            "representations": {
+              "distance": 0.4,
+              "fields": {
+                "representations": 0.4
+              }
+            },
+            "features": {
+              "distance": 1.0,
+              "fields": {
+                "feature_groups": 1.0
+              }
+            },
+            "preprocessing": {
+              "distance": 1.0,
+              "fields": {
+                "preprocessing_stages": 1.0
+              }
+            },
+            "training_recipe": {
+              "distance": 1.0,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 1.0,
+                "eval_weights": 1.0,
+                "learning_rate": 1.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.75,
+              "fields": {
+                "inference_stages": 0.5,
+                "inference_edges": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c0_all_base",
+          "design_id": "37a267c5cbc9f313d1cff6bd14a8897d7aaf56087ebbd91380789ab678adfeb3",
+          "distance": 0.8583333333333334,
+          "groups": {
+            "model_architecture": {
+              "distance": 1.0,
+              "fields": {
+                "model_family": 1.0,
+                "architecture_stages": 1.0,
+                "architecture_edges": 1.0
+              }
+            },
+            "representations": {
+              "distance": 0.4,
+              "fields": {
+                "representations": 0.4
+              }
+            },
+            "features": {
+              "distance": 1.0,
+              "fields": {
+                "feature_groups": 1.0
+              }
+            },
+            "preprocessing": {
+              "distance": 1.0,
+              "fields": {
+                "preprocessing_stages": 1.0
+              }
+            },
+            "training_recipe": {
+              "distance": 1.0,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 1.0,
+                "eval_weights": 1.0,
+                "learning_rate": 1.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.75,
+              "fields": {
+                "inference_stages": 0.5,
+                "inference_edges": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "c6_combined",
+          "design_id": "57c382e59c6847e3ac137e2b1f7ffc50725620821350d79ec8368391d84d6255",
+          "distance": 0.8583333333333334,
+          "groups": {
+            "model_architecture": {
+              "distance": 1.0,
+              "fields": {
+                "model_family": 1.0,
+                "architecture_stages": 1.0,
+                "architecture_edges": 1.0
+              }
+            },
+            "representations": {
+              "distance": 0.4,
+              "fields": {
+                "representations": 0.4
+              }
+            },
+            "features": {
+              "distance": 1.0,
+              "fields": {
+                "feature_groups": 1.0
+              }
+            },
+            "preprocessing": {
+              "distance": 1.0,
+              "fields": {
+                "preprocessing_stages": 1.0
+              }
+            },
+            "training_recipe": {
+              "distance": 1.0,
+              "fields": {
+                "training_objective": 1.0,
+                "training_schedule": 1.0,
+                "eval_weights": 1.0,
+                "learning_rate": 1.0
+              }
+            },
+            "inference_composition": {
+              "distance": 0.75,
+              "fields": {
+                "inference_stages": 0.5,
+                "inference_edges": 1.0
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "candidate_count": 5,
+    "duplicate_candidate_count": 0,
+    "bootstrap_count": 0
+  }
+}

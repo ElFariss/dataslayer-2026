@@ -133,6 +133,8 @@ def main():
     for k in ("windows", "frames_root", "test_root", "weights", "out", "folds", "videos_root", "sr_root"):
         ap.add_argument("--" + k.replace("_", "-"), dest=k, default="")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--ids-file", default="", help="only these window ids (train clip ids and/or test ids)")
+    ap.add_argument("--tag", default="", help="suffix for the output part name")
     ap.add_argument("--faris-data", default="/home/fariselhakim/.cache/kagglehub/competitions/data-slayer-4")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -153,6 +155,12 @@ def main():
             te_items = [[str(Path(a.sr_root) / t / f"{k:02d}.jpg") for k in range(16)] for t in te_ids]
             tr_items = [[str(Path(a.sr_root) / c / f"{k:02d}.jpg") for k in range(16)] for c in w.clip_id.astype(str)]
         for split, ids, items in (("test", te_ids, te_items), ("train", w.clip_id.astype(str).tolist(), tr_items)):
+            if a.ids_file:
+                keep = set(pd.read_csv(a.ids_file, header=None)[0].astype(str))
+                sel_i = [i for i, x in enumerate(ids) if x in keep]
+                ids, items = [ids[i] for i in sel_i], [items[i] for i in sel_i]
+                if not ids:
+                    continue
             ids, items = ids[sl], items[sl]
             if a.limit:
                 ids, items = ids[:a.limit], items[:a.limit]
@@ -163,7 +171,7 @@ def main():
                 if bi % 500 == 0:
                     print(f"wilor{a.res} {split} part{a.part} {bi}/{len(items)} {time.time() - t0:.0f}s", flush=True)
             feat = np.stack(res)
-            np.savez(out / f"wilor{a.res}_{split}_part{a.part}.npz", ids=np.array(ids, dtype=str), feat=feat)
+            np.savez(out / f"wilor{a.res}_{split}_part{a.part}{a.tag}.npz", ids=np.array(ids, dtype=str), feat=feat)
             print(f"wilor{a.res} {split} part{a.part} done {feat.shape} {time.time() - t0:.0f}s hands/frame "
                   f"{(feat[..., 0] + feat[..., SLOT]).mean():.2f}", flush=True)
     else:

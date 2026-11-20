@@ -28,3 +28,8 @@ signals/
 
 # large feature caches (regenerable, >100MB GitHub limit)
 stage_l40/*.npy
+stage_l40/pose/
+sr_feats/
+catboost_info/
+compliant_results/logs/
+compliant_results/*_DONE
