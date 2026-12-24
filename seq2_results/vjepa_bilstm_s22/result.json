@@ -1,1 +1,0 @@
-{"name": "vjepa_bilstm_s22", "args": {"data": "seqdata", "out": "seq2_runs", "name": "vjepa_bilstm_s22", "feats": "vjepa", "emb": "sq384", "arch": "bilstm", "hidden": 128, "drop": 0.3, "in_drop": 0.2, "epochs": 40, "lr": 0.001, "wd": 0.001, "seed": 22, "logits": 1}, "f1_hybrid_0": 0.9160565788304091, "f1_window": 0.906908138213188, "seconds": 75.12993741035461}
