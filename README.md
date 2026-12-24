@@ -8,7 +8,11 @@
 
 Aditya Akbar, Dionisius Seraf Saputra and Muhammad Faris El Hakim represented Universitas Brawijaya in *Honest Score, Equal Chance — Exam Cheating Detection*.
 
-![Data Slayer 4.0 winner certificate awarded to Muhammad Faris El Hakim](assets/dataslayer-2026-certificate.png)
+<p align="center">
+  <a href="assets/dataslayer-2026-certificate-aditya-akbar.png"><img src="assets/dataslayer-2026-certificate-aditya-akbar.png" alt="Data Slayer 4.0 winner certificate awarded to Aditya Akbar" width="32%"></a>
+  <a href="assets/dataslayer-2026-certificate-dionisius-seraf-saputra.png"><img src="assets/dataslayer-2026-certificate-dionisius-seraf-saputra.png" alt="Data Slayer 4.0 winner certificate awarded to Dionisius Seraf Saputra" width="32%"></a>
+  <a href="assets/dataslayer-2026-certificate.png"><img src="assets/dataslayer-2026-certificate.png" alt="Data Slayer 4.0 winner certificate awarded to Muhammad Faris El Hakim" width="32%"></a>
+</p>
 
 ## Abstract
 
@@ -103,4 +107,4 @@ Under the timing rule, front-view Macro-F1 reached 0.8866 and side-view Macro-F1
 
 ## Reproducing the technical report
 
-The [executed notebook](notebook/DataSlayer4_TembokRatapanReborn.ipynb) includes exploratory analysis, validation, error breakdowns and submission checks. The [reproduction guide](REPRODUCIBILITY.md) lists the required external files, [Python dependencies](requirements.txt) and expected checksum. The [datasets directory](datasets/) is reserved for local inputs. The [assets directory](assets/) contains the walkthrough, architecture diagram and certificate.
+The [executed notebook](notebook/DataSlayer4_TembokRatapanReborn.ipynb) includes exploratory analysis, validation, error breakdowns and submission checks. The [reproduction guide](REPRODUCIBILITY.md) lists the required external files, [Python dependencies](requirements.txt) and expected checksum. The [datasets directory](datasets/) is reserved for local inputs. The [assets directory](assets/) contains the walkthrough, architecture diagram and team certificates.
