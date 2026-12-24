@@ -18,6 +18,25 @@ The hardest part of training was deciding **when the action starts**. A video la
 
 [Read the executed technical report in Indonesian](notebook/DataSlayer4_TembokRatapanReborn.ipynb) · [Reproduce the final ensemble](REPRODUCIBILITY.md)
 
+## Edge distillation
+
+After the competition, we tested how much of the 37-run ensemble a smaller model could learn. The teacher supplies a probability for each of nine behaviours. This gives the student more information than a single binary decision, especially when two movements look alike.
+
+For the same eight-frame ConvNeXt-Atto, manual labels alone yielded **0.7131** Macro-F1. Binary distillation reached **0.7321**, and hybrid nine-class distillation reached **0.8315**. All three scores use manual annotations on five subject-grouped training folds.
+
+| Model | Input | Estimated weight size | Validation Macro-F1 |
+| --- | --- | ---: | ---: |
+| Reconstructed teacher | Full competition pipeline | ~14 GB | 0.9057 |
+| Swin3D-T + S3D + ConvNeXt-Femto, INT4 | Sparse RGB person crops | 20.11 MB | **0.8809** |
+| Swin3D-T, INT8 | 10 person crops | 27.03 MB | 0.8767 |
+| NanoHybrid, C99 with INT8 weights | 10 pose samples and summary statistics | 16.35 KB | 0.7626 |
+
+The INT4 trio retained **97.3%** of the reconstructed teacher’s validation Macro-F1. The C99 classifier ran in **21.9 µs** per clip on one Intel Core i5-12450H thread, excluding pose extraction. These are follow-up experiments. The public leaderboard result belongs to the original ensemble.
+
+[Distillation report](edge_distill/EDGE_DISTILLATION_REPORT.md) · [Training code and C99 example](edge_distill/) · [Benchmark CSV](edge_distill/results/unified_pareto_table.csv)
+
+![Model size, latency and energy across pose and RGB students](edge_distill/figures/fig1_unified_pareto_size_latency_energy.png)
+
 ## Problem setting
 
 | Quantity | Value |

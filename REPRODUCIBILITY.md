@@ -1,6 +1,6 @@
 # Reproducing the Data Slayer 4.0 ensemble
 
-The [executed report](notebook/DataSlayer4_TembokRatapanReborn.ipynb) can be read directly on GitHub. Running it requires the team's external model package. A fresh clone excludes competition data, component predictions, checkpoints and submission files.
+The [executed report](notebook/DataSlayer4_TembokRatapanReborn.ipynb) can be read directly on GitHub. Running it requires the team's external model package. A fresh clone excludes competition data, the original per-run prediction archives, checkpoints and submission files.
 
 ## Inputs
 
@@ -52,3 +52,9 @@ The kernel writes `outputs/` under its working directory, normally `notebook/`. 
 | Labels differing from the reference | 0 |
 
 From the kernel working directory, run `sha256sum outputs/submission_final.csv`. The original Linux CSV has SHA-256 `059930b5c89add07fa655e81be5a25d60037f07ac2361f0b74dda0fcb08be55c`. Line endings can change the byte hash even if the labels agree.
+
+## Edge distillation follow-up
+
+The [edge suite](edge_distill/) includes the derived nine-class teacher targets, benchmark tables, C99 exports and training scripts. The notebook dependencies cover the competition replay only. Retraining students requires additional inputs and libraries described in the [edge guide](edge_distill/README.md).
+
+The [reconstructed teacher](edge_distill/artifacts/teacher_reference.json) used a threshold of 0.376417 and agreed with the official CSV on 1,508 of 1,515 clips. Its manual-label validation Macro-F1 of 0.9057 is the denominator for student retention. The submitted notebook used 0.373506 and scored 0.9055 on manual labels. Keep these two evaluations separate.

@@ -1,0 +1,29 @@
+{
+  "teacher_n_runs": 37,
+  "teacher_public_lb": 0.9031,
+  "teacher_raw9_oof": {
+    "rule_F1": 0.8728951890034364,
+    "vis_F1": 0.9026667100400119,
+    "rule_AUC": 0.9371805433276204,
+    "vis_AUC": 0.9794845660401167
+  },
+  "teacher_final_oof": {
+    "rule_F1": 0.8765332257755482,
+    "vis_F1": 0.9056773650885628,
+    "rule_AUC": 0.9404440134955794,
+    "vis_AUC": 0.9794910470903855
+  },
+  "teacher_tau": 0.376417338848114,
+  "teacher_test_pos": 382,
+  "agree_vs_official_09031_sub": 0.9953795379537954,
+  "n_train": 6456,
+  "n_test": 1515,
+  "n_folds": 5,
+  "modalities": {
+    "pose_min12": 12,
+    "pose_only26": 26,
+    "pose_only_rich48": 48,
+    "pose_hands28": 28,
+    "pose_hands_rich56": 56
+  }
+}

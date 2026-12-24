@@ -1,0 +1,8 @@
+work/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.npy
+*_oof.npz
+results/hardware_benchmark_pre_rapl.csv

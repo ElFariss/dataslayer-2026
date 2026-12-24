@@ -1,0 +1,12 @@
+{
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "idle_pkg_W": 9.739,
+  "idle_core_W": 1.812,
+  "pytorch_fp32_ref_nanohybrid16": {
+    "us_per_clip": 244.69,
+    "pkg_W": 22.657,
+    "core_W": 13.422,
+    "pkg_uJ_clip": 5543.98,
+    "core_uJ_clip": 3284.16
+  }
+}
